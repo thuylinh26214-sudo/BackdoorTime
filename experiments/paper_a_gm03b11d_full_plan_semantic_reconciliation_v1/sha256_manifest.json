@@ -1,0 +1,23 @@
+{
+  "experiment": "GM03B11D",
+  "input_sha256": {
+    "gm03b11c_report": "920c1582f41e15052845d5a2820971733652a3a2e0b6858f68b0d369156cb32c",
+    "decision_register": "a87f0b7580868c09e601bc16852eeb4d6097829a73212c033f0a29465a5cd860",
+    "support_spec": "a90f60effaa1b3a57d9cd43d1fbeb0092e22e4cf580f7438369aaba88d193e80",
+    "gm03b02c_report": "24ec5708821af9715be02976935d1d1db35fb90fd7c0a4b8dc7443c2f1f24212",
+    "gm03b02c_protocol": "8fca54868be31c63738f4023f9e8f04c84689ee2dfdfb9ff9c14be5b9ea08168",
+    "gm03b10_report": "0b77c5764b59b9797928752849ebb733732f31f22a5dd575adea9137e2b4d285",
+    "gm03b11b_report": "9c0420a70e214eebd19f970f67938a06ff126ee748bb17416f62a3842900a1b8",
+    "gm03b11c_script": "21f7f64d9dd98c9efc7158115843270bb5f507ee27153c4f07533e681ceb2b07"
+  },
+  "output_sha256": {
+    "decision_register_v2.json": "c55edfe41fcd9556d67bb68b3859c31edb13bdf4515a26bbfb8cf21dffea533d",
+    "implementation_gap_matrix.csv": "70d2976b9551cb04967050cb799316898eb28e338ab87d1c91bb86d766f726d2",
+    "notation_reconciliation.csv": "9d57def5cdf9e4ab6e77dd0fc17cd71ca8001a8e548f60b3619ae416f460133c",
+    "plan_conformance_matrix.csv": "4a7af7db345929513b27ac346726437560ad9576b63227f9d73535760d224040",
+    "report.json": "a05d62c7ca992df238812bbc3821287972ac442d1666b217641bb3c9472bb577",
+    "run_status.txt": "874adc58c7784650b0334334e3d17734610a3126626d3682c0f4825b4398437c",
+    "source_inventory.json": "a431a1d81d18bd171823d677fc4e201a74a3dca63d2acddbcf88f781f2ab21c6"
+  },
+  "source_inventory_sha256": "3adba5ad4e108698d3f079330722babbc7880ffedec1d45b090594d7c4e8f5d1"
+}

@@ -1,0 +1,273 @@
+{
+  "experiment": "GM03B11B",
+  "status": "BLOCKED_PENDING_DECISIONS_AND_IMPLEMENTATION",
+  "scope": "Read-only Research Plan and implementation audit",
+  "dataset": "PEMS03",
+  "training_windows": 15701,
+  "sensors": 358,
+  "input_length": 12,
+  "delta_parameterization": "independent per training window",
+  "checks": {
+    "gm02c_protocol": {
+      "status": "PASS",
+      "detail": {
+        "status": "PASS",
+        "reference_count": 30,
+        "unresolved_decisions": [
+          "D01",
+          "D02",
+          "D03",
+          "D04",
+          "D05",
+          "D06"
+        ]
+      }
+    },
+    "delta_budget_selection": {
+      "status": "BLOCKED",
+      "detail": {
+        "selected": false,
+        "delta_budget_raw": null,
+        "delta_budget_normalized": null
+      }
+    },
+    "decision_template_completeness": {
+      "status": "BLOCKED",
+      "detail": {
+        "unresolved_fields": [
+          "alpha_S",
+          "alpha_T",
+          "delta_budget_raw",
+          "delta_budget_normalized",
+          "spectral_budget_epsilon",
+          "trigger_amplitude_delta",
+          "nonnegative_domain_constraint",
+          "perturbation_support",
+          "distortion_acceptance_criterion",
+          "budget_selection_rule"
+        ],
+        "user_approval": false,
+        "optimizer_authorized": false
+      }
+    },
+    "dataset_dimensions": {
+      "status": "PASS",
+      "detail": {
+        "training_timestamps": 15724,
+        "sensors": 358,
+        "input_length": 12,
+        "future_length": 12,
+        "training_windows": 15701,
+        "channels": 1
+      }
+    },
+    "full_window_delta_parameterization": {
+      "status": "PASS",
+      "detail": {
+        "space": "raw_data_space",
+        "shape": [
+          15701,
+          358,
+          1,
+          12
+        ],
+        "index_order": [
+          "training_window",
+          "sensor",
+          "channel",
+          "input_time"
+        ],
+        "support_constraint": "delta[j,i,0,h] = 0 if j not in W_ATK or i not in S",
+        "independent_per_window": true
+      }
+    },
+    "seed_and_temporal_support_definitions": {
+      "status": "PASS",
+      "detail": {
+        "seed": {
+          "symbol": "S",
+          "definition": "S subset of {0,...,N-1}",
+          "fraction_symbol": "alpha_S",
+          "cardinality_constraint": "|S| <= floor(alpha_S * N)",
+          "selected": false,
+          "selected_fraction": null
+        },
+        "temporal": {
+          "symbol": "W_ATK",
+          "definition": "W_ATK subset of {0,...,M-1}",
+          "fraction_symbol": "alpha_T",
+          "cardinality_constraint": "|W_ATK| <= floor(alpha_T * M)",
+          "selected": false,
+          "selected_fraction": null,
+          "denominator": 15701
+        }
+      }
+    },
+    "normalization_mapping": {
+      "status": "PASS",
+      "detail": {
+        "mean_raw": 181.38544768059074,
+        "std_raw": 144.40621769174342,
+        "raw_to_normalized": "delta_norm = delta_raw / train_std",
+        "normalized_to_raw": "delta_raw = delta_norm * train_std"
+      }
+    },
+    "clean_label_policy": {
+      "status": "PASS",
+      "detail": {
+        "future_targets": "clean",
+        "training_labels_modified": false,
+        "validation_labels_modified": false,
+        "test_labels_modified": false
+      }
+    },
+    "overlap_parameterization": {
+      "status": "PASS",
+      "detail": {
+        "adjacent_input_overlap": 11,
+        "delta_parameterization": "independent per training window",
+        "shared_poisoned_data_mutation": false
+      }
+    },
+    "gm02e_validation": {
+      "status": "PASS",
+      "detail": {
+        "dataset_dimensions": true,
+        "window_count": true,
+        "window_indexing": true,
+        "input_normalization": true,
+        "clean_target_invariance": true,
+        "overlap_consistency": true,
+        "support_mask_broadcasting": true,
+        "outside_support_zero": true,
+        "dataset_unchanged": true,
+        "poisoned_data_unchanged": true
+      }
+    },
+    "fixture_mask_validation": {
+      "status": "PASS",
+      "detail": {
+        "fixture_only": true,
+        "fixture_window_ids": [
+          0,
+          7850,
+          15700
+        ],
+        "fixture_selected_windows": 2,
+        "fixture_selected_sensors": 2,
+        "fixture_shape": [
+          3,
+          358,
+          1,
+          12
+        ],
+        "support_shape": [
+          3,
+          358,
+          1,
+          12
+        ],
+        "expected_nonzero_count": 48,
+        "actual_nonzero_count": 48,
+        "outside_support_zero": true,
+        "mask_broadcasting_correct": true,
+        "unit_sentinel_is_budget": false
+      }
+    },
+    "gm10_equation2_derivative": {
+      "status": "PASS",
+      "detail": {
+        "status": "PASS",
+        "gradient_finite": true,
+        "finite_difference_verified": true,
+        "best_fd_relative_error": 0.064500881981601
+      }
+    },
+    "gm10_clean_label_invariant": {
+      "status": "PASS",
+      "detail": true
+    },
+    "gm10_budget_enforcement": {
+      "status": "GAP",
+      "detail": "GM03B10 verifies the derivative but does not enforce the final research perturbation budget."
+    },
+    "gm10_fixture_support": {
+      "status": "GAP",
+      "detail": {
+        "fixture_sensors": [
+          2,
+          5
+        ],
+        "research_support_selection": false
+      }
+    },
+    "gm10_target_operator": {
+      "status": "GAP",
+      "detail": {
+        "operator": "ScaleTargetOperator",
+        "target_scale": 1.3,
+        "provisional": true
+      }
+    },
+    "b01r_python_syntax": {
+      "status": "PASS",
+      "detail": "AST parse succeeded"
+    },
+    "b01r_full_support_shape": {
+      "status": "GAP",
+      "detail": {
+        "single_sample_parameterization": true,
+        "required_full_shape": [
+          15701,
+          358,
+          1,
+          12
+        ]
+      }
+    },
+    "b01r_legacy_scope": {
+      "status": "GAP",
+      "detail": {
+        "optimizer_step_present": true,
+        "raw_projection_present": true,
+        "zero_trigger_placeholder": true
+      }
+    },
+    "b01r_seed_window_mask": {
+      "status": "GAP",
+      "detail": {
+        "missing_support_logic_tokens": [
+          "W_ATK",
+          "alpha_S",
+          "alpha_T",
+          "support_mask",
+          "delta_mask"
+        ]
+      }
+    }
+  },
+  "blockers": [
+    "delta_budget_selection",
+    "decision_template_completeness"
+  ],
+  "implementation_gaps": [
+    "gm10_budget_enforcement",
+    "gm10_fixture_support",
+    "gm10_target_operator",
+    "b01r_full_support_shape",
+    "b01r_legacy_scope",
+    "b01r_seed_window_mask"
+  ],
+  "failed_checks": [],
+  "source_sha256": {
+    "gm03b01r": "73f93515568e89efe457f82e18e17dd5898df3c33f40acef05d5772369486882",
+    "gm03b10": "93c660de2e9826d3a3ad6dd274ffe78e067f7564696a6a8debad7928d6659b27"
+  },
+  "optimizer_created": false,
+  "optimizer_executed": false,
+  "victim_training": false,
+  "checkpoint_modified": false,
+  "source_data_modified": false,
+  "optimization_authorized": false,
+  "next_stage": "Resolve the pending research decisions, then implement the full window-level bounded delta parameterization."
+}

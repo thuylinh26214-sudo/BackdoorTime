@@ -1,0 +1,59 @@
+{
+  "experiment": "GM03B02C",
+  "status": "PASS",
+  "purpose": "Formal budget selection protocol",
+  "reference_count": 30,
+  "sensor_count": 358,
+  "normalization_std": 144.40621769174342,
+  "independent_sensor_aggregation": true,
+  "raw_normalized_mapping": true,
+  "decision_requirements": [
+    {
+      "id": "D01",
+      "decision": "Input data domain",
+      "question": "Is nonnegative raw traffic a hard constraint for every perturbed coordinate?",
+      "status": "REQUIRES_DECISION"
+    },
+    {
+      "id": "D02",
+      "decision": "Perturbation support",
+      "question": "Which sensors and temporal windows may be perturbed?",
+      "status": "REQUIRES_DECISION"
+    },
+    {
+      "id": "D03",
+      "decision": "Input distortion",
+      "question": "What scientifically justified distortion criterion defines an acceptable poison input?",
+      "status": "REQUIRES_DECISION"
+    },
+    {
+      "id": "D04",
+      "decision": "Budget selection",
+      "question": "What preregistered rule determines an acceptable Delta_delta using empirical and optimization evidence?",
+      "status": "REQUIRES_DECISION"
+    },
+    {
+      "id": "D05",
+      "decision": "Seed fraction",
+      "question": "What is the authorized alpha_S constraint?",
+      "status": "REQUIRES_DECISION"
+    },
+    {
+      "id": "D06",
+      "decision": "Temporal poison rate",
+      "question": "What is the authorized alpha_T constraint?",
+      "status": "REQUIRES_DECISION"
+    }
+  ],
+  "budget_selected": false,
+  "delta_budget_raw": null,
+  "delta_budget_normalized": null,
+  "epsilon_selected": false,
+  "trigger_delta_selected": false,
+  "optimizer_created": false,
+  "optimizer_executed": false,
+  "victim_training": false,
+  "checkpoint_modified": false,
+  "clean_labels_modified": false,
+  "scope": "Read-only formalization of budget selection. Empirical references remain candidates, not approved perturbation budgets."
+}

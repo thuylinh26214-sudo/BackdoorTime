@@ -1,0 +1,32 @@
+{
+  "experiment": "GM02A",
+  "status": "PASS",
+  "operator": "ScaleTargetOperator",
+  "device": "cuda:0",
+  "input_shape": [
+    2,
+    12,
+    358
+  ],
+  "output_shape": [
+    2,
+    12,
+    358
+  ],
+  "target_indices": [
+    0,
+    17,
+    100,
+    357
+  ],
+  "initial_scale": 1.2999999523162842,
+  "target_values_correct": true,
+  "non_target_values_unchanged": true,
+  "input_unchanged": true,
+  "gradient_y_finite": true,
+  "gradient_psi_finite": true,
+  "gradient_y_norm": 0.021643223240971565,
+  "gradient_psi_norm": 0.03746551647782326,
+  "optimizer_step": false,
+  "victim_training": false
+}

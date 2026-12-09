@@ -1,0 +1,202 @@
+{
+  "experiment": "GM03B09",
+  "status": "PASS_WITH_REVIEW",
+  "dataset": "PEMS03",
+  "gm07_status": "PASS",
+  "gm08_status": "PASS",
+  "git_commit": "ae79408e017fe6906da9634b0b46d170c6b5116d",
+  "checkpoint_sha256": "165c4c3eca9775e6a91c42dc50f4cc92a7d7ae802c977af8f2d5072ca55e1df8",
+  "raw_dataset_sha256": "34859517425eded66a0014db63de54b95d0428c38890741a1710ed4d3b043de8",
+  "sensor_count": 107,
+  "feature_shape": [
+    358,
+    600
+  ],
+  "feature_hash_audit": {
+    "gm07_declared_hash": "8a31217e8bae71ad4ae9bbea1f5d386b0722be2cb788405987e5ee4a613d9872",
+    "gm08_declared_hash": "15b73f43a24b87fbdd4c22ace652c677af44e36c842c051556f075233b8488f0",
+    "gm07_npy_file_hash": "099e295b9b1e1a16f4efa53994e9d23a8ae38e59011f41c01aa70d018ae05d94",
+    "gm07_contiguous_array_hash": "4ed2c14e1e21ffc627d551297ca75a65fcc5b21a92d6e91911c304325a670773",
+    "gm07_array_dtype": "float64",
+    "gm07_array_shape": [
+      358,
+      600
+    ],
+    "declared_hashes_equal": false
+  },
+  "comparisons": {
+    "gm07_gm08_normalized_trigger": {
+      "shape_match": true,
+      "actual_shape": [
+        1,
+        107,
+        4
+      ],
+      "reference_shape": [
+        1,
+        107,
+        4
+      ],
+      "max_abs_error": 0.0,
+      "atol": 1e-06,
+      "rtol": 1e-05,
+      "passed": true
+    },
+    "gm07_gm08_raw_trigger": {
+      "shape_match": true,
+      "actual_shape": [
+        1,
+        107,
+        4
+      ],
+      "reference_shape": [
+        1,
+        107,
+        4
+      ],
+      "max_abs_error": 0.0,
+      "atol": 0.0001,
+      "rtol": 1e-05,
+      "passed": true
+    },
+    "gm07_gm08_residual": {
+      "shape_match": true,
+      "actual_shape": [
+        1,
+        107,
+        4
+      ],
+      "reference_shape": [
+        1,
+        107,
+        4
+      ],
+      "max_abs_error": 0.0,
+      "atol": 1e-06,
+      "rtol": 1e-05,
+      "passed": true
+    },
+    "gm07_gm08_probe": {
+      "shape_match": true,
+      "actual_shape": [
+        1,
+        107,
+        6
+      ],
+      "reference_shape": [
+        1,
+        107,
+        6
+      ],
+      "max_abs_error": 5.955334869689466e-08,
+      "atol": 1e-06,
+      "rtol": 1e-05,
+      "passed": true
+    },
+    "direct_attacker_normalized_trigger": {
+      "shape_match": true,
+      "actual_shape": [
+        1,
+        107,
+        4
+      ],
+      "reference_shape": [
+        1,
+        107,
+        4
+      ],
+      "max_abs_error": 2.384185791015625e-07,
+      "atol": 1e-06,
+      "rtol": 1e-05,
+      "passed": true
+    },
+    "direct_attacker_raw_trigger": {
+      "shape_match": true,
+      "actual_shape": [
+        1,
+        107,
+        4
+      ],
+      "reference_shape": [
+        1,
+        107,
+        4
+      ],
+      "max_abs_error": 3.0517578125e-05,
+      "atol": 0.0001,
+      "rtol": 1e-05,
+      "passed": true
+    },
+    "direct_attacker_residual": {
+      "shape_match": true,
+      "actual_shape": [
+        1,
+        107,
+        4
+      ],
+      "reference_shape": [
+        1,
+        107,
+        4
+      ],
+      "max_abs_error": 2.9802322387695312e-08,
+      "atol": 1e-06,
+      "rtol": 1e-05,
+      "passed": true
+    }
+  },
+  "checks": {
+    "gm07_status": true,
+    "gm08_status": true,
+    "gm08_all_integrity_checks": true,
+    "checkpoint_hash": true,
+    "raw_dataset_hash": true,
+    "raw_dataset_shape": true,
+    "raw_dataset_finite": true,
+    "metadata_sensor_order": true,
+    "checkpoint_sensor_order": true,
+    "sensor_uniqueness": true,
+    "gm07_source_run.py": true,
+    "gm07_source_attack.py": true,
+    "gm07_source_trigger.py": true,
+    "gm07_source_configs_train_config.yaml": true,
+    "gm07_source_configs_default_config.yaml": true,
+    "gm08_source_attack.py": true,
+    "gm08_source_trigger.py": true,
+    "gm08_source_dataset.py": true,
+    "git_commit": true,
+    "sim_feats_shape": true,
+    "selected_feature_shape": true,
+    "gm07_trigger_shape": true,
+    "gm07_raw_trigger_shape": true,
+    "gm07_residual_shape": true,
+    "gm08_probe_shape": true,
+    "gm07_gm08_normalized_trigger": true,
+    "gm07_gm08_raw_trigger": true,
+    "gm07_gm08_residual": true,
+    "gm07_gm08_probe": true,
+    "direct_attacker_normalized_trigger": true,
+    "direct_attacker_raw_trigger": true,
+    "direct_attacker_residual": true,
+    "residual_epsilon_bound": true,
+    "gm07_model_digest": true,
+    "gm08_model_digest": true,
+    "gm07_no_training": true,
+    "gm07_no_optimizer_step": true,
+    "gm08_no_optimizer_step": true,
+    "gm08_no_victim_training": true,
+    "gm08_no_delta_optimization": true,
+    "checkpoint_unchanged": true,
+    "source_data_unchanged": true
+  },
+  "failed_checks": [],
+  "review_items": [
+    "GM07 sim_feats_sha256 differs from GM08 fft_feature_sha256. Inspect hash function, array dtype and canonicalization before declaring cross-stage feature provenance closed."
+  ],
+  "optimizer_executed": false,
+  "victim_training": false,
+  "delta_optimization": false,
+  "checkpoint_modified": false,
+  "source_data_modified": false,
+  "scope": "Read-only provenance and numerical parity reconciliation between GM03B07 and GM03B08."
+}

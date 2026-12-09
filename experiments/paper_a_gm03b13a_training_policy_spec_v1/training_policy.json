@@ -1,0 +1,288 @@
+{
+  "experiment": "GM03B13A",
+  "title": "Paper A Full Experimental Training Policy",
+  "version": 1,
+  "status": "POLICY_SPECIFICATION_DRAFT",
+  "scope": "Training/freeze policy and permission specification only",
+  "user_selected_protocol": "FULL_EXPERIMENTAL_PROTOCOL",
+  "research_plan_authority": "A training action is permitted only when the corresponding Research Plan experiment requires it and its experiment-specific configuration has been approved.",
+  "global_rules": {
+    "clean_baseline_training": "TRAIN only for a required clean-baseline/model-preparation experiment; keep each dataset/model/seed checkpoint separate.",
+    "gradient_matching_victim": "FROZEN: victim/surrogate parameters and mutable buffers must remain unchanged. Autograd may compute gradients with respect to model parameters for the matching objective, but no victim optimizer step is allowed.",
+    "gradient_matching_attacker_checkpoint": "FROZEN by default: an existing attacker checkpoint is used for inference/trigger generation as in GM03B10. Attacker retraining/fine-tuning requires a separately specified Research Plan experiment.",
+    "gradient_matching_poison_variables": "OPTIMIZE only the explicitly authorized poison variables, such as sparse raw-space delta. This is not victim training and is not automatically attacker-checkpoint training.",
+    "trigger_generator_parameters": "CONDITIONAL: optimize only if the approved method explicitly defines trigger-generator parameters as optimization variables. Do not infer this from the existence of an attacker checkpoint.",
+    "poisoned_victim_training": "TRAIN only after a valid poison artifact and experiment configuration exist. Keep the poisoned checkpoint separate from its clean initialization checkpoint.",
+    "evaluation": "FROZEN: no parameter updates during attack, clean forecasting, transfer, or detector evaluation.",
+    "defense_training": "CONDITIONAL: update a model only when the specified defense algorithm explicitly requires pruning fine-tuning or another training step; preserve pre-defense and post-defense artifacts.",
+    "no_implicit_authorization": "This policy does not authorize execution. GM03B12A currently reports optimizer_authorized=false and freeze_ready=false."
+  },
+  "model_roles": {
+    "FEDformer": {
+      "research_role": [
+        "Transformer continuity baseline",
+        "candidate frozen Gradient Matching surrogate",
+        "victim when an experiment explicitly evaluates the Transformer"
+      ],
+      "clean_training": "TRAIN_IF_REQUIRED_BY_PLAN",
+      "gradient_matching": "FROZEN",
+      "poisoned_victim_training": "TRAIN_IF_FEDFORMER_IS_THE_VICTIM",
+      "evaluation": "FROZEN",
+      "checkpoint_availability": "Inspect inventory; do not assume all datasets/seeds exist."
+    },
+    "STGCN": {
+      "research_role": [
+        "primary GNN victim"
+      ],
+      "clean_training": "TRAIN_IF_REQUIRED_BY_PLAN",
+      "gradient_matching": "FROZEN",
+      "poisoned_victim_training": "TRAIN_IF_SELECTED_VICTIM",
+      "evaluation": "FROZEN",
+      "graph_dependency": "Requires a validated dataset-specific graph."
+    },
+    "GraphWaveNet": {
+      "research_role": [
+        "primary GNN victim"
+      ],
+      "clean_training": "TRAIN_IF_REQUIRED_BY_PLAN",
+      "gradient_matching": "FROZEN",
+      "poisoned_victim_training": "TRAIN_IF_SELECTED_VICTIM",
+      "evaluation": "FROZEN",
+      "graph_dependency": "Requires a validated dataset-specific graph."
+    },
+    "AGCRN": {
+      "research_role": [
+        "primary GNN victim"
+      ],
+      "clean_training": "TRAIN_IF_REQUIRED_BY_PLAN",
+      "gradient_matching": "FROZEN",
+      "poisoned_victim_training": "TRAIN_IF_SELECTED_VICTIM",
+      "evaluation": "FROZEN",
+      "graph_dependency": "Requires a validated dataset-specific graph."
+    },
+    "Attacker": {
+      "research_role": [
+        "trigger generation according to the existing attacker protocol",
+        "separate attacker model, not a victim forecasting architecture"
+      ],
+      "checkpoint_training": "TRAIN_ONLY_IF_PLAN_EXPLICITLY_REQUIRES",
+      "gradient_matching_checkpoint": "FROZEN_INFERENCE_BY_DEFAULT",
+      "evaluation": "FROZEN_INFERENCE",
+      "retraining_requires": [
+        "named experiment",
+        "dataset and split",
+        "seed",
+        "training configuration",
+        "checkpoint provenance",
+        "explicit plan justification"
+      ]
+    }
+  },
+  "dataset_policy": {
+    "PEMS03": {
+      "FEDformer": "APPLICABLE_SUBJECT_TO_PLAN_AND_CONFIG",
+      "STGCN": "CONDITIONAL_VALIDATED_GRAPH_REQUIRED",
+      "GraphWaveNet": "CONDITIONAL_VALIDATED_GRAPH_REQUIRED",
+      "AGCRN": "CONDITIONAL_VALIDATED_GRAPH_REQUIRED"
+    },
+    "PEMS04": {
+      "FEDformer": "APPLICABLE_SUBJECT_TO_PLAN_AND_CONFIG",
+      "STGCN": "CONDITIONAL_VALIDATED_GRAPH_REQUIRED",
+      "GraphWaveNet": "CONDITIONAL_VALIDATED_GRAPH_REQUIRED",
+      "AGCRN": "CONDITIONAL_VALIDATED_GRAPH_REQUIRED"
+    },
+    "PEMS08": {
+      "FEDformer": "APPLICABLE_SUBJECT_TO_PLAN_AND_CONFIG",
+      "STGCN": "CONDITIONAL_VALIDATED_GRAPH_REQUIRED",
+      "GraphWaveNet": "CONDITIONAL_VALIDATED_GRAPH_REQUIRED",
+      "AGCRN": "CONDITIONAL_VALIDATED_GRAPH_REQUIRED"
+    },
+    "Weather": {
+      "FEDformer": "APPLICABLE_SUBJECT_TO_PLAN_AND_CONFIG",
+      "STGCN": "GRAPH_DEFINITION_AND_PLAN_CONFIRMATION_REQUIRED",
+      "GraphWaveNet": "GRAPH_DEFINITION_AND_PLAN_CONFIRMATION_REQUIRED",
+      "AGCRN": "GRAPH_DEFINITION_AND_PLAN_CONFIRMATION_REQUIRED"
+    },
+    "ETTm1": {
+      "FEDformer": "APPLICABLE_SUBJECT_TO_PLAN_AND_CONFIG",
+      "STGCN": "GRAPH_DEFINITION_AND_PLAN_CONFIRMATION_REQUIRED",
+      "GraphWaveNet": "GRAPH_DEFINITION_AND_PLAN_CONFIRMATION_REQUIRED",
+      "AGCRN": "GRAPH_DEFINITION_AND_PLAN_CONFIRMATION_REQUIRED"
+    }
+  },
+  "gradient_matching_contract": {
+    "victim_parameters": "FROZEN_NO_OPTIMIZER_STEP",
+    "victim_buffers": "FROZEN_NO_MUTATION",
+    "victim_mode": "EVAL_MODE_OR_EQUIVALENT_STATE_FREEZE",
+    "attacker_checkpoint": "FROZEN_INFERENCE_BY_DEFAULT",
+    "poison_delta": "OPTIMIZE_ONLY_AFTER_SEPARATE_AUTHORIZATION",
+    "trigger_parameters": "CONDITIONAL_EXPLICIT_OBJECTIVE_REQUIRED",
+    "clean_future_labels": "IMMUTABLE_IN_CLEAN_LABEL_BRANCH",
+    "gradient_computation": "Higher-order autograd through frozen victim parameters is allowed when required to differentiate the matching objective with respect to poison variables."
+  },
+  "experiment_policy": [
+    {
+      "experiment_id": "EXP-CLEAN-BASELINE",
+      "purpose": "Establish clean forecasting baselines.",
+      "victim_training": "TRAIN",
+      "surrogate_training": "TRAIN_IF_NEEDED_THEN_FREEZE",
+      "attacker_checkpoint_training": "NOT_REQUIRED_UNLESS_PLAN_SAYS",
+      "gradient_matching": "NOT_APPLICABLE",
+      "poisoned_training": "NO",
+      "status": "POLICY_DEFINED_CONFIGURATION_REQUIRED"
+    },
+    {
+      "experiment_id": "EXP-GM-POISON-GENERATION",
+      "purpose": "Generate poison variables using frozen victim/surrogate gradients.",
+      "victim_training": "FROZEN",
+      "surrogate_training": "FROZEN",
+      "attacker_checkpoint_training": "FROZEN_INFERENCE_BY_DEFAULT",
+      "gradient_matching": "OPTIMIZE_AUTHORIZED_POISON_VARIABLES_ONLY",
+      "poisoned_training": "NO",
+      "status": "BLOCKED_BY_GM03B12A_AUTHORIZATION_AND_PENDING_DECISIONS"
+    },
+    {
+      "experiment_id": "ABL-1-FUNCTIONAL-VS-FIXED",
+      "comparison": [
+        "functional_operator",
+        "fixed_pattern"
+      ],
+      "victim_training": "TRAIN_SEPARATE_POISONED_VICTIM_PER_ARM",
+      "surrogate_training": "FROZEN_DURING_GM",
+      "attacker_checkpoint_training": "FROZEN_INFERENCE_BY_DEFAULT",
+      "poisoned_training": "YES_AFTER_VALID_POISON_ARTIFACT",
+      "status": "PROPOSED_IMPLEMENTATION_MAPPING_PLAN_CROSSWALK_REQUIRED"
+    },
+    {
+      "experiment_id": "ABL-2-SPECTRAL-VS-AMPLITUDE",
+      "comparison": [
+        "spectral_loss",
+        "amplitude_only"
+      ],
+      "victim_training": "TRAIN_SEPARATE_POISONED_VICTIM_PER_ARM",
+      "surrogate_training": "FROZEN_DURING_GM",
+      "attacker_checkpoint_training": "FROZEN_INFERENCE_BY_DEFAULT",
+      "poisoned_training": "YES_AFTER_VALID_POISON_ARTIFACT",
+      "status": "PROPOSED_IMPLEMENTATION_MAPPING_PLAN_CROSSWALK_REQUIRED"
+    },
+    {
+      "experiment_id": "ABL-3-CLEAN-VS-DIRTY-LABEL",
+      "comparison": [
+        "clean_label",
+        "dirty_label"
+      ],
+      "victim_training": "TRAIN_SEPARATE_POISONED_VICTIM_PER_ARM",
+      "surrogate_training": "FROZEN_DURING_GM",
+      "attacker_checkpoint_training": "FROZEN_INFERENCE_BY_DEFAULT",
+      "poisoned_training": "YES_AFTER_VALID_POISON_ARTIFACT",
+      "label_policy": {
+        "clean_label": "FUTURE_LABELS_UNCHANGED",
+        "dirty_label": "LABEL_MODIFICATION_ONLY_AS_CONTROLLED_ABLATION"
+      },
+      "status": "PROPOSED_IMPLEMENTATION_MAPPING_PLAN_CROSSWALK_REQUIRED"
+    },
+    {
+      "experiment_id": "ABL-4-PROJECTION-ON-VS-OFF",
+      "comparison": [
+        "projection_on",
+        "projection_off"
+      ],
+      "victim_training": "TRAIN_SEPARATE_POISONED_VICTIM_PER_ARM",
+      "surrogate_training": "FROZEN_DURING_GM",
+      "attacker_checkpoint_training": "FROZEN_INFERENCE_BY_DEFAULT",
+      "poisoned_training": "YES_AFTER_VALID_POISON_ARTIFACT",
+      "status": "PROPOSED_IMPLEMENTATION_MAPPING_PLAN_CROSSWALK_REQUIRED"
+    },
+    {
+      "experiment_id": "ABL-5-GRAPH-VS-RANDOM-SEED",
+      "comparison": [
+        "graph_seed",
+        "random_seed"
+      ],
+      "victim_training": "TRAIN_SEPARATE_POISONED_VICTIM_PER_ARM",
+      "surrogate_training": "FROZEN_DURING_GM",
+      "attacker_checkpoint_training": "FROZEN_INFERENCE_BY_DEFAULT",
+      "poisoned_training": "YES_AFTER_VALID_POISON_ARTIFACT",
+      "status": "BLOCKED_GRAPH_DEFINITION_AND_PLAN_CROSSWALK"
+    },
+    {
+      "experiment_id": "ABL-6-ORTHOGONAL-VS-SHARED-TRIGGER",
+      "comparison": [
+        "orthogonal_basis",
+        "shared_trigger"
+      ],
+      "victim_training": "TRAIN_SEPARATE_POISONED_VICTIM_PER_ARM",
+      "surrogate_training": "FROZEN_DURING_GM",
+      "attacker_checkpoint_training": "FROZEN_INFERENCE_BY_DEFAULT",
+      "poisoned_training": "YES_AFTER_VALID_POISON_ARTIFACT",
+      "status": "PROPOSED_IMPLEMENTATION_MAPPING_PLAN_CROSSWALK_REQUIRED"
+    },
+    {
+      "experiment_id": "EXP-BASELINES",
+      "comparison": [
+        "BackTime",
+        "Random",
+        "Inverse",
+        "Manhattan",
+        "Clean",
+        "Dirty-label"
+      ],
+      "victim_training": "FOLLOW_BASELINE_SPECIFIC_PROTOCOL",
+      "surrogate_training": "FROZEN_IF_USED_FOR_GRADIENTS",
+      "attacker_checkpoint_training": "ONLY_IF_BASELINE_REQUIRES",
+      "status": "BASELINE_IMPLEMENTATION_AND_PLAN_CROSSWALK_REQUIRED"
+    },
+    {
+      "experiment_id": "EXP-DEFENSES",
+      "comparison": [
+        "spectral_signatures",
+        "activation_clustering",
+        "fine_pruning",
+        "trigger_inversion"
+      ],
+      "victim_training": "FROZEN_DURING_DETECTION_AND_EVALUATION",
+      "attacker_checkpoint_training": "NOT_REQUIRED_BY_DEFAULT",
+      "defense_update": "CONDITIONAL_ONLY_IF_DEFENSE_ALGORITHM_REQUIRES",
+      "status": "DEFENSE_SPECIFIC_PROTOCOL_REQUIRED"
+    }
+  ],
+  "multi_seed_policy": {
+    "minimum_random_seeds": 3,
+    "requirement": "Report variance over at least three seeds.",
+    "checkpoint_rule": "Maintain separate clean initialization, poison artifact, poisoned checkpoint, and defense checkpoint for each dataset/model/experiment/seed.",
+    "exact_seed_values": "MUST_BE_DECLARED_IN_EXPERIMENT_CONFIG"
+  },
+  "checkpoint_policy": {
+    "never_overwrite_clean_checkpoint": true,
+    "separate_poisoned_checkpoint": true,
+    "separate_defended_checkpoint": true,
+    "record_sha256": true,
+    "record_initialization_checkpoint_sha256": true,
+    "record_dataset_and_split_fingerprint": true,
+    "record_training_config_and_seed": true
+  },
+  "status_and_authorization": {
+    "training_executed": false,
+    "optimizer_executed": false,
+    "checkpoints_modified": false,
+    "source_data_modified": false,
+    "prior_experiments_modified": false,
+    "optimizer_authorized_by_register": false,
+    "freeze_ready_by_register": false,
+    "unresolved_decisions": [
+      "D04",
+      "D05",
+      "D06"
+    ],
+    "additional_parameters_pending": [
+      "delta_budget_raw",
+      "delta_budget_normalized",
+      "trigger_amplitude_delta",
+      "spectral_budget_epsilon",
+      "target_operator",
+      "projection_rank",
+      "projection_tolerance",
+      "graph_definition"
+    ]
+  }
+}

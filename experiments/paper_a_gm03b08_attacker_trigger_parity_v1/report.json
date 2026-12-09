@@ -1,0 +1,146 @@
+{
+  "experiment": "GM03B08",
+  "status": "PASS",
+  "dataset": "PEMS03",
+  "model": "FEDformer",
+  "device": "cuda:0",
+  "checkpoint_sha256": "165c4c3eca9775e6a91c42dc50f4cc92a7d7ae802c977af8f2d5072ca55e1df8",
+  "checkpoint_epoch": 65,
+  "attacked_sensor_count": 107,
+  "trigger_length": 4,
+  "input_length": 6,
+  "probe_shape": [
+    1,
+    107,
+    6
+  ],
+  "direct_trigger_shape": [
+    1,
+    107,
+    4
+  ],
+  "attacker_trigger_shape": [
+    1,
+    107,
+    4
+  ],
+  "training_mean_raw": 181.38544768059074,
+  "training_std_raw": 144.40621769174342,
+  "fft_feature_shape": [
+    358,
+    600
+  ],
+  "selected_feature_shape": [
+    107,
+    600
+  ],
+  "fft_feature_sha256": "15b73f43a24b87fbdd4c22ace652c677af44e36c842c051556f075233b8488f0",
+  "selected_feature_sha256": "222fa094aed0ddb02c64148721dd2794fb6abb2ef1cedb9caee35370c27b2605",
+  "metrics": {
+    "probe_normalization_roundtrip": {
+      "shape_match": true,
+      "max_abs_error": 1.1920928955078125e-07,
+      "relative_l2_error": 5.333377490102008e-08,
+      "rtol": 1e-05,
+      "atol": 1e-06,
+      "passed": true
+    },
+    "direct_vs_gm07_normalized_trigger": {
+      "shape_match": true,
+      "max_abs_error": 0.0,
+      "relative_l2_error": 0.0,
+      "rtol": 1e-05,
+      "atol": 1e-06,
+      "passed": true
+    },
+    "direct_vs_gm07_raw_trigger": {
+      "shape_match": true,
+      "max_abs_error": 0.0,
+      "relative_l2_error": 0.0,
+      "rtol": 1e-05,
+      "atol": 0.0001,
+      "passed": true
+    },
+    "direct_vs_gm07_residual": {
+      "shape_match": true,
+      "max_abs_error": 0.0,
+      "relative_l2_error": 0.0,
+      "rtol": 1e-05,
+      "atol": 1e-06,
+      "passed": true
+    },
+    "attacker_vs_direct_raw_trigger": {
+      "shape_match": true,
+      "max_abs_error": 3.0517578125e-05,
+      "relative_l2_error": 4.0652613890237265e-08,
+      "rtol": 1e-05,
+      "atol": 0.0001,
+      "passed": true
+    },
+    "attacker_vs_direct_normalized_trigger": {
+      "shape_match": true,
+      "max_abs_error": 2.384185791015625e-07,
+      "relative_l2_error": 7.883689805000169e-08,
+      "rtol": 1e-05,
+      "atol": 1e-06,
+      "passed": true
+    },
+    "attacker_vs_direct_residual": {
+      "shape_match": true,
+      "max_abs_error": 2.9802322387695312e-08,
+      "relative_l2_error": 2.1895535332069394e-08,
+      "rtol": 1e-05,
+      "atol": 1e-06,
+      "passed": true
+    }
+  },
+  "checks": {
+    "checkpoint_hash": true,
+    "checkpoint_unchanged": true,
+    "configuration_match": true,
+    "sensor_order_match": true,
+    "fft_feature_parity": true,
+    "attacker_feature_parity": true,
+    "probe_normalization_roundtrip": true,
+    "direct_vs_gm07_normalized_trigger": true,
+    "direct_vs_gm07_raw_trigger": true,
+    "direct_vs_gm07_residual": true,
+    "attacker_vs_direct_raw_trigger": true,
+    "attacker_vs_direct_normalized_trigger": true,
+    "attacker_vs_direct_residual": true,
+    "model_unchanged": true,
+    "dataset_unchanged": true,
+    "optimizer_state_unchanged": true,
+    "parameter_grads_empty": true,
+    "generator_eval_mode": true,
+    "finite_trigger": true,
+    "finite_residual": true
+  },
+  "model_digest_before": "31c369209756a98114cada924b13eabc9fc9fd85ec2563d8dd420c640994edf6",
+  "model_digest_after": "31c369209756a98114cada924b13eabc9fc9fd85ec2563d8dd420c640994edf6",
+  "dataset_digest_before": {
+    "data": "3eac92a635c0ff1ac38fe03ea20405391ec1e80aeaf202fa9a8227d6e6ce247f",
+    "poisoned_data": "3eac92a635c0ff1ac38fe03ea20405391ec1e80aeaf202fa9a8227d6e6ce247f"
+  },
+  "dataset_digest_after": {
+    "data": "3eac92a635c0ff1ac38fe03ea20405391ec1e80aeaf202fa9a8227d6e6ce247f",
+    "poisoned_data": "3eac92a635c0ff1ac38fe03ea20405391ec1e80aeaf202fa9a8227d6e6ce247f"
+  },
+  "optimizer_digest_before": "4eace658a23e9737d6494c00f86662eb794be9c3bddca64d33fc2e5c35b7cddd",
+  "optimizer_digest_after": "4eace658a23e9737d6494c00f86662eb794be9c3bddca64d33fc2e5c35b7cddd",
+  "optimizer_created_by_attacker_constructor": true,
+  "optimizer_step_executed": false,
+  "victim_training": false,
+  "checkpoint_modified": false,
+  "source_data_modified": false,
+  "delta_optimization": false,
+  "delta_budget_selected": false,
+  "trigger_budget_changed": false,
+  "epsilon_changed": false,
+  "source_hashes": {
+    "attack.py": "35d084c632b00275037cc72376d032cb1ed4db66c064b35bc18a59ead8366a4c",
+    "trigger.py": "40e914682b81d50157037e233039e729baa6a0d2d749867d8733751d9ab6f0a2",
+    "dataset.py": "1771079067ff6fbbc224d87c215bb94d5fbfaf4248eab47c509327a5c5a30037"
+  },
+  "scope": "Independent validation of the original Attacker predict_trigger path against GM-03B-07 direct TgrGCN inference using the same checkpoint, FFT features, sensor ordering and probe input. No optimizer step, victim training, delta optimization or budget selection."
+}

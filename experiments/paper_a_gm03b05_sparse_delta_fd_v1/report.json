@@ -1,0 +1,128 @@
+{
+  "experiment": "GM03B05",
+  "status": "PASS",
+  "dataset": "PEMS03",
+  "model": "FEDformer",
+  "seed": 2026,
+  "device": "cuda:0",
+  "checkpoint_sha256": "b4f4085e1baf3f271a657b7333b0afd5683d5a8feb3127fcdc4e005626c6481c",
+  "parameter_count": 13906278,
+  "window_ids": [
+    4708,
+    4709
+  ],
+  "sensor_ids": [
+    2,
+    5
+  ],
+  "input_shape": [
+    2,
+    12,
+    358
+  ],
+  "sparse_delta_shape": [
+    2,
+    2,
+    1,
+    12
+  ],
+  "training_std_raw": 144.40621769174342,
+  "objective_at_zero": 0.02024194151888703,
+  "objective_repeat_spread": 0.0,
+  "delta_gradient_norm": 5.44012182217557e-05,
+  "delta_gradient_reproduced": true,
+  "autograd_directional_derivative": 5.4401221859734505e-05,
+  "finite_difference_steps": [
+    0.2,
+    0.1,
+    0.05,
+    0.02,
+    0.01
+  ],
+  "finite_difference_relative_tolerance": 0.1,
+  "best_finite_difference_h": 0.2,
+  "best_relative_error": 0.06107101845714718,
+  "finite_difference_results": [
+    {
+      "h": 0.2,
+      "f_minus_2h": 0.020223155774511392,
+      "f_minus_h": 0.020230764934447087,
+      "f_plus_h": 0.02025291565756937,
+      "f_plus_2h": 0.020261306385956912,
+      "autograd_directional": 5.4401221859734505e-05,
+      "finite_difference_5point": 5.793965563864281e-05,
+      "finite_difference_2point": 5.5376807805707084e-05,
+      "relative_error": 0.06107101845714718,
+      "sign_agreement": true
+    },
+    {
+      "h": 0.1,
+      "f_minus_2h": 0.020230764934447087,
+      "f_minus_h": 0.020235878137958796,
+      "f_plus_h": 0.020247527138910315,
+      "f_plus_2h": 0.02025291565756937,
+      "autograd_directional": 5.4401221859734505e-05,
+      "finite_difference_5point": 5.9201070408225004e-05,
+      "finite_difference_2point": 5.824500475759553e-05,
+      "relative_error": 0.08107705680645327,
+      "sign_agreement": true
+    },
+    {
+      "h": 0.05,
+      "f_minus_2h": 0.020235878137958796,
+      "f_minus_h": 0.02023986310661463,
+      "f_plus_h": 0.020243973326681597,
+      "f_plus_2h": 0.020247527138910315,
+      "autograd_directional": 5.4401221859734505e-05,
+      "finite_difference_5point": 3.5387932640351665e-05,
+      "finite_difference_2point": 4.1102200669662636e-05,
+      "relative_error": 0.34950114297810797,
+      "sign_agreement": true
+    },
+    {
+      "h": 0.02,
+      "f_minus_2h": 0.020240500200806255,
+      "f_minus_h": 0.020240409192996855,
+      "f_plus_h": 0.02024262542951727,
+      "f_plus_2h": 0.02024404721439743,
+      "autograd_directional": 5.4401221859734505e-05,
+      "finite_difference_5point": 5.909532738388827e-05,
+      "finite_difference_2point": 5.540591301034237e-05,
+      "relative_error": 0.07943276959378628,
+      "sign_agreement": true
+    },
+    {
+      "h": 0.01,
+      "f_minus_2h": 0.020240409192996855,
+      "f_minus_h": 0.020241011652604057,
+      "f_plus_h": 0.02024274905364809,
+      "f_plus_2h": 0.02024262542951727,
+      "autograd_directional": 5.4401221859734505e-05,
+      "finite_difference_5point": 9.735809859875064e-05,
+      "finite_difference_2point": 8.687005220164856e-05,
+      "relative_error": 0.4412255103302457,
+      "sign_agreement": true
+    }
+  ],
+  "zero_trigger_placeholder": true,
+  "trigger_finalized": false,
+  "delta_budget_selected": false,
+  "delta_budget_raw": null,
+  "delta_optimizer_created": false,
+  "delta_optimizer_step": false,
+  "victim_training": false,
+  "model_digest_before": "ebe46de6e53e474ab76c9672a8bf3badc2b6ac8d9dd3296c8962a235c12a66e9",
+  "model_digest_after": "ebe46de6e53e474ab76c9672a8bf3badc2b6ac8d9dd3296c8962a235c12a66e9",
+  "checks": {
+    "checkpoint_hash": true,
+    "parameter_count": true,
+    "gradient_finite": true,
+    "gradient_nonzero": true,
+    "gradient_reproduced": true,
+    "finite_difference_verified": true,
+    "objective_repeatability": true,
+    "model_unchanged": true,
+    "victim_parameter_grads_empty": true
+  },
+  "scope": "Sparse raw-delta numerical validation on the exact GM03B04 real-data fixture. The attack input retains the zero-trigger placeholder. This validates the current provisional objective only, not the finalized trigger-aware Equation (2). No optimization or victim training is performed."
+}

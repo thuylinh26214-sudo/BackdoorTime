@@ -1,0 +1,214 @@
+{
+  "experiment": "GM03B02A",
+  "status": "PASS",
+  "dataset": "PEMS03",
+  "num_sensors": 358,
+  "training_timestamps": 15724,
+  "training_mean_raw": 181.38544768059074,
+  "training_std_raw": 144.40621769174342,
+  "source_data_sha256": "34859517425eded66a0014db63de54b95d0428c38890741a1710ed4d3b043de8",
+  "reference_method": "Empirical quantiles of sensor-wise unscaled temporal MAD",
+  "reference_levels": [
+    {
+      "percentile": 0,
+      "reference_raw": 2.0,
+      "reference_normalized": 0.01384981915577415,
+      "sensor_mad_coverage_pct": 100.0,
+      "sensor_median_diff_coverage_pct": 100.0,
+      "sensor_p90_diff_coverage_pct": 100.0,
+      "sensor_p95_diff_coverage_pct": 100.0,
+      "sensor_std_coverage_pct": 100.0,
+      "median_reference_over_sensor_mad": 0.16666666666666666,
+      "p90_reference_over_sensor_mad": 0.4,
+      "median_reference_over_sensor_std": 0.01915514439168371,
+      "p90_reference_over_sensor_std": 0.05431656803756141
+    },
+    {
+      "percentile": 1,
+      "reference_raw": 2.0,
+      "reference_normalized": 0.01384981915577415,
+      "sensor_mad_coverage_pct": 100.0,
+      "sensor_median_diff_coverage_pct": 100.0,
+      "sensor_p90_diff_coverage_pct": 100.0,
+      "sensor_p95_diff_coverage_pct": 100.0,
+      "sensor_std_coverage_pct": 100.0,
+      "median_reference_over_sensor_mad": 0.16666666666666666,
+      "p90_reference_over_sensor_mad": 0.4,
+      "median_reference_over_sensor_std": 0.01915514439168371,
+      "p90_reference_over_sensor_std": 0.05431656803756141
+    },
+    {
+      "percentile": 5,
+      "reference_raw": 3.0,
+      "reference_normalized": 0.020774728733661225,
+      "sensor_mad_coverage_pct": 95.25139664804469,
+      "sensor_median_diff_coverage_pct": 95.25139664804469,
+      "sensor_p90_diff_coverage_pct": 100.0,
+      "sensor_p95_diff_coverage_pct": 100.0,
+      "sensor_std_coverage_pct": 100.0,
+      "median_reference_over_sensor_mad": 0.25,
+      "p90_reference_over_sensor_mad": 0.6,
+      "median_reference_over_sensor_std": 0.028732716587525565,
+      "p90_reference_over_sensor_std": 0.0814748520563421
+    },
+    {
+      "percentile": 25,
+      "reference_raw": 7.0,
+      "reference_normalized": 0.04847436704520953,
+      "sensor_mad_coverage_pct": 77.6536312849162,
+      "sensor_median_diff_coverage_pct": 77.6536312849162,
+      "sensor_p90_diff_coverage_pct": 100.0,
+      "sensor_p95_diff_coverage_pct": 100.0,
+      "sensor_std_coverage_pct": 100.0,
+      "median_reference_over_sensor_mad": 0.5833333333333334,
+      "p90_reference_over_sensor_mad": 1.4,
+      "median_reference_over_sensor_std": 0.06704300537089299,
+      "p90_reference_over_sensor_std": 0.1901079881314649
+    },
+    {
+      "percentile": 50,
+      "reference_raw": 12.0,
+      "reference_normalized": 0.0830989149346449,
+      "sensor_mad_coverage_pct": 55.3072625698324,
+      "sensor_median_diff_coverage_pct": 55.3072625698324,
+      "sensor_p90_diff_coverage_pct": 94.1340782122905,
+      "sensor_p95_diff_coverage_pct": 95.25139664804469,
+      "sensor_std_coverage_pct": 100.0,
+      "median_reference_over_sensor_mad": 1.0,
+      "p90_reference_over_sensor_mad": 2.4,
+      "median_reference_over_sensor_std": 0.11493086635010226,
+      "p90_reference_over_sensor_std": 0.3258994082253684
+    },
+    {
+      "percentile": 75,
+      "reference_raw": 15.0,
+      "reference_normalized": 0.10387364366830612,
+      "sensor_mad_coverage_pct": 33.798882681564244,
+      "sensor_median_diff_coverage_pct": 33.798882681564244,
+      "sensor_p90_diff_coverage_pct": 92.73743016759776,
+      "sensor_p95_diff_coverage_pct": 94.41340782122904,
+      "sensor_std_coverage_pct": 99.72067039106145,
+      "median_reference_over_sensor_mad": 1.25,
+      "p90_reference_over_sensor_mad": 3.0,
+      "median_reference_over_sensor_std": 0.14366358293762782,
+      "p90_reference_over_sensor_std": 0.40737426028171053
+    },
+    {
+      "percentile": 90,
+      "reference_raw": 17.0,
+      "reference_normalized": 0.11772346282408028,
+      "sensor_mad_coverage_pct": 16.201117318435752,
+      "sensor_median_diff_coverage_pct": 16.201117318435752,
+      "sensor_p90_diff_coverage_pct": 90.78212290502793,
+      "sensor_p95_diff_coverage_pct": 93.57541899441341,
+      "sensor_std_coverage_pct": 99.72067039106145,
+      "median_reference_over_sensor_mad": 1.4166666666666667,
+      "p90_reference_over_sensor_mad": 3.4,
+      "median_reference_over_sensor_std": 0.16281872732931152,
+      "p90_reference_over_sensor_std": 0.46169082831927194
+    },
+    {
+      "percentile": 95,
+      "reference_raw": 18.0,
+      "reference_normalized": 0.12464837240196736,
+      "sensor_mad_coverage_pct": 7.5418994413407825,
+      "sensor_median_diff_coverage_pct": 7.5418994413407825,
+      "sensor_p90_diff_coverage_pct": 87.98882681564247,
+      "sensor_p95_diff_coverage_pct": 93.29608938547486,
+      "sensor_std_coverage_pct": 99.72067039106145,
+      "median_reference_over_sensor_mad": 1.5,
+      "p90_reference_over_sensor_mad": 3.6,
+      "median_reference_over_sensor_std": 0.1723962995251534,
+      "p90_reference_over_sensor_std": 0.4888491123380526
+    },
+    {
+      "percentile": 99,
+      "reference_raw": 20.0,
+      "reference_normalized": 0.1384981915577415,
+      "sensor_mad_coverage_pct": 1.675977653631285,
+      "sensor_median_diff_coverage_pct": 1.675977653631285,
+      "sensor_p90_diff_coverage_pct": 82.68156424581005,
+      "sensor_p95_diff_coverage_pct": 92.17877094972067,
+      "sensor_std_coverage_pct": 99.4413407821229,
+      "median_reference_over_sensor_mad": 1.6666666666666667,
+      "p90_reference_over_sensor_mad": 4.0,
+      "median_reference_over_sensor_std": 0.1915514439168371,
+      "p90_reference_over_sensor_std": 0.5431656803756141
+    },
+    {
+      "percentile": 100,
+      "reference_raw": 35.0,
+      "reference_normalized": 0.24237183522604763,
+      "sensor_mad_coverage_pct": 0.27932960893854747,
+      "sensor_median_diff_coverage_pct": 0.27932960893854747,
+      "sensor_p90_diff_coverage_pct": 54.7486033519553,
+      "sensor_p95_diff_coverage_pct": 65.36312849162012,
+      "sensor_std_coverage_pct": 91.06145251396647,
+      "median_reference_over_sensor_mad": 2.9166666666666665,
+      "p90_reference_over_sensor_mad": 7.0,
+      "median_reference_over_sensor_std": 0.3352150268544649,
+      "p90_reference_over_sensor_std": 0.9505399406573245
+    }
+  ],
+  "pooled_temporal_difference_references": [
+    {
+      "percentile": 0,
+      "raw_reference": 0.0,
+      "normalized_reference": 0.0
+    },
+    {
+      "percentile": 1,
+      "raw_reference": 0.0,
+      "normalized_reference": 0.0
+    },
+    {
+      "percentile": 5,
+      "raw_reference": 1.0,
+      "normalized_reference": 0.006924909577887075
+    },
+    {
+      "percentile": 25,
+      "raw_reference": 4.0,
+      "normalized_reference": 0.0276996383115483
+    },
+    {
+      "percentile": 50,
+      "raw_reference": 10.0,
+      "normalized_reference": 0.06924909577887076
+    },
+    {
+      "percentile": 75,
+      "raw_reference": 22.0,
+      "normalized_reference": 0.15234801071351564
+    },
+    {
+      "percentile": 90,
+      "raw_reference": 37.0,
+      "normalized_reference": 0.25622165438182176
+    },
+    {
+      "percentile": 95,
+      "raw_reference": 49.0,
+      "normalized_reference": 0.3393205693164667
+    },
+    {
+      "percentile": 99,
+      "raw_reference": 81.0,
+      "normalized_reference": 0.5609176758088531
+    },
+    {
+      "percentile": 100,
+      "raw_reference": 1113.0,
+      "normalized_reference": 7.707424360188314
+    }
+  ],
+  "budget_selected": false,
+  "delta_budget_raw": null,
+  "delta_budget_normalized": null,
+  "optimizer_created": false,
+  "optimizer_executed": false,
+  "victim_training": false,
+  "checkpoint_modified": false,
+  "source_data_modified": false,
+  "scope": "Read-only empirical scale comparison. Reference scales are descriptive statistics, not selected perturbation budgets."
+}

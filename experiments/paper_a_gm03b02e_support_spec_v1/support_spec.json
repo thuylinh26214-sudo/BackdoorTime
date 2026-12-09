@@ -1,0 +1,72 @@
+{
+  "experiment": "GM03B02E",
+  "status": "PASS",
+  "dataset": "PEMS03",
+  "dimensions": {
+    "training_timestamps": 15724,
+    "sensors": 358,
+    "input_length": 12,
+    "future_length": 12,
+    "training_windows": 15701,
+    "channels": 1
+  },
+  "seed_variable_support": {
+    "symbol": "S",
+    "definition": "S subset of {0,...,N-1}",
+    "fraction_symbol": "alpha_S",
+    "cardinality_constraint": "|S| <= floor(alpha_S * N)",
+    "selected": false,
+    "selected_fraction": null
+  },
+  "temporal_window_support": {
+    "symbol": "W_ATK",
+    "definition": "W_ATK subset of {0,...,M-1}",
+    "fraction_symbol": "alpha_T",
+    "cardinality_constraint": "|W_ATK| <= floor(alpha_T * M)",
+    "selected": false,
+    "selected_fraction": null,
+    "denominator": 15701
+  },
+  "delta_parameterization": {
+    "space": "raw_data_space",
+    "shape": [
+      15701,
+      358,
+      1,
+      12
+    ],
+    "index_order": [
+      "training_window",
+      "sensor",
+      "channel",
+      "input_time"
+    ],
+    "support_constraint": "delta[j,i,0,h] = 0 if j not in W_ATK or i not in S",
+    "independent_per_window": true
+  },
+  "normalization": {
+    "mean_raw": 181.38544768059074,
+    "std_raw": 144.40621769174342,
+    "raw_to_normalized": "delta_norm = delta_raw / train_std",
+    "normalized_to_raw": "delta_raw = delta_norm * train_std"
+  },
+  "budget": {
+    "space": "raw_data_space",
+    "constraint": "||delta_raw||_inf <= Delta_delta_raw",
+    "normalized_constraint": "||delta_norm||_inf <= Delta_delta_raw / train_std",
+    "budget_selected": false,
+    "delta_budget_raw": null,
+    "delta_budget_normalized": null
+  },
+  "label_policy": {
+    "future_targets": "clean",
+    "training_labels_modified": false,
+    "validation_labels_modified": false,
+    "test_labels_modified": false
+  },
+  "overlap_policy": {
+    "adjacent_input_overlap": 11,
+    "delta_parameterization": "independent per training window",
+    "shared_poisoned_data_mutation": false
+  }
+}

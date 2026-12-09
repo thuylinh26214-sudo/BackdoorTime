@@ -1,0 +1,38 @@
+{
+  "experiment": "GM03B11E",
+  "title": "Evidence Integrity Audit",
+  "status": "AUDIT_COMPLETE_WITH_REVIEW_REQUIRED",
+  "scope": "Read-only integrity review of GM03B11D static candidate evidence.",
+  "source_report_status": "AUDIT_COMPLETE_WITH_GAPS",
+  "plan_requirement_count": 17,
+  "requirements_with_implementation_candidates": 9,
+  "requirements_with_self_matches": 7,
+  "requirements_certified_complete": 0,
+  "candidate_location_count": 173,
+  "self_match_count": 21,
+  "missing_location_count": 0,
+  "source_role_counts": {
+    "DIAGNOSTIC_OR_ANALYSIS": 77,
+    "IMPLEMENTATION_CANDIDATE": 72,
+    "AUDIT_OR_RECONCILIATION": 21,
+    "SNAPSHOT_OR_ARCHIVE": 1,
+    "MAINTENANCE": 2
+  },
+  "checks": {
+    "prior_gm03b11d_report_loaded": true,
+    "prior_implementation_gap_matrix_loaded": true,
+    "prior_source_inventory_loaded": true,
+    "self_matches_detected_and_flagged": true,
+    "audit_code_excluded_from_implementation_candidates": true,
+    "semantic_completion_not_inferred_from_static_matches": true
+  },
+  "authorization": {
+    "source_modified": false,
+    "dataset_modified": false,
+    "checkpoint_modified": false,
+    "optimizer_executed": false,
+    "victim_training": false
+  },
+  "next_stage": "Manually inspect implementation candidates requirement-by-requirement; then resolve GM-03B-12 decisions. No optimizer authorization is implied.",
+  "created_at_utc": "2026-12-09T07:59:31.385556+00:00"
+}

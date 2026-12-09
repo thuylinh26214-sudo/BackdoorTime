@@ -1,0 +1,20 @@
+{
+  "experiment": "GM03B02C",
+  "status": "PENDING_USER_DECISION",
+  "dataset": "PEMS03",
+  "delta_parameterization": "RAW_DATA_SPACE",
+  "delta_budget_raw": null,
+  "delta_budget_normalized": null,
+  "normalization_std": 144.40621769174342,
+  "normalization_identity": "delta_norm = delta_raw / training_std",
+  "spectral_budget_epsilon": null,
+  "trigger_amplitude_delta": null,
+  "alpha_S": null,
+  "alpha_T": null,
+  "nonnegative_domain_constraint": null,
+  "perturbation_support": null,
+  "distortion_acceptance_criterion": null,
+  "budget_selection_rule": null,
+  "user_approval": false,
+  "optimizer_authorized": false
+}

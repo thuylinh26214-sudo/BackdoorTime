@@ -1,0 +1,49 @@
+{
+  "experiment": "GM03B11C",
+  "status": "PENDING_USER_DECISIONS",
+  "scope": "Read-only Plan-to-decision reconciliation",
+  "prerequisites": {
+    "GM03B02C": "PASS",
+    "GM03B02E": "PASS",
+    "GM03B10": "PASS",
+    "GM03B11B": "BLOCKED_PENDING_DECISIONS_AND_IMPLEMENTATION"
+  },
+  "checks": {
+    "prerequisites_verified": true,
+    "support_dimensions_verified": true,
+    "independent_window_parameterization_verified": true,
+    "support_selection_still_pending": true,
+    "budget_still_unselected": true,
+    "plan_decisions_reconciled": true,
+    "unapproved_values_not_promoted": true
+  },
+  "decision_count": 6,
+  "additional_parameter_count": 8,
+  "unresolved_decisions": [
+    "D01",
+    "D02",
+    "D03",
+    "D04",
+    "D05",
+    "D06"
+  ],
+  "freeze_ready": false,
+  "optimizer_created": false,
+  "optimizer_executed": false,
+  "victim_training": false,
+  "checkpoint_modified": false,
+  "source_data_modified": false,
+  "previous_experiments_modified": false,
+  "optimization_authorized": false,
+  "input_sha256": {
+    "experiments/paper_a_gm03b02c_budget_selection_protocol_v1/report.json": "24ec5708821af9715be02976935d1d1db35fb90fd7c0a4b8dc7443c2f1f24212",
+    "experiments/paper_a_gm03b02c_budget_selection_protocol_v1/budget_selection_decision_template.json": "aadc9bfc051fcdf27810cd7b5798488cf5b3295a6a34953117d5a8a01301c105",
+    "experiments/paper_a_gm03b02c_budget_selection_protocol_v1/budget_selection_protocol.md": "8fca54868be31c63738f4023f9e8f04c84689ee2dfdfb9ff9c14be5b9ea08168",
+    "experiments/paper_a_gm03b02e_support_spec_v1/report.json": "836bbb4b075af271aa25b20c0dcc064df25f0fe2cfd112a920512b65e7af6a2b",
+    "experiments/paper_a_gm03b02e_support_spec_v1/support_spec.json": "a90f60effaa1b3a57d9cd43d1fbeb0092e22e4cf580f7438369aaba88d193e80",
+    "experiments/paper_a_gm03b10_trigger_aware_equation2_v1/report.json": "0b77c5764b59b9797928752849ebb733732f31f22a5dd575adea9137e2b4d285",
+    "experiments/paper_a_gm03b11b_plan_conformance_audit_v1/report.json": "9c0420a70e214eebd19f970f67938a06ff126ee748bb17416f62a3842900a1b8"
+  },
+  "next_stage": "User decision review and explicit approval; then a separate freeze audit.",
+  "created_at_utc": "2026-12-09T07:03:05.633161+00:00"
+}

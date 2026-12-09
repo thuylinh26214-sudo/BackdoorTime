@@ -1,0 +1,82 @@
+{
+  "experiment": "GM03B13A",
+  "source_decision_register": "experiments/paper_a_gm03b12a_user_decision_resolution_v1/decision_register_v2.json",
+  "source_decision_register_sha256": "a55776642cb0207a7ff4445ecb3e6c96a8f264f34a7d27219af5a6583424de67",
+  "plan_audit_path": "experiments/paper_a_gm03b11d_full_plan_semantic_reconciliation_v1/report.json",
+  "plan_audit_sha256": "a05d62c7ca992df238812bbc3821287972ac442d1666b217641bb3c9472bb577",
+  "approved": {
+    "D01": "USER_APPROVED",
+    "D02": "USER_APPROVED_STRUCTURE_SELECTION_PENDING",
+    "D03": "USER_APPROVED",
+    "N01": "USER_APPROVED",
+    "N02": "USER_APPROVED_CONDITIONAL_ALIAS",
+    "N03": "USER_APPROVED"
+  },
+  "pending": {
+    "decisions": [
+      "D04",
+      "D05",
+      "D06"
+    ],
+    "additional_parameters": [
+      "delta_budget_raw",
+      "delta_budget_normalized",
+      "trigger_amplitude_delta",
+      "spectral_budget_epsilon",
+      "target_operator",
+      "projection_rank",
+      "projection_tolerance",
+      "graph_definition"
+    ]
+  },
+  "explicit_non_authorizations": [
+    "No optimizer authorization is inferred.",
+    "No clean or poisoned victim training is launched by this specification generator.",
+    "No attacker retraining is authorized by the full-protocol selection alone.",
+    "No graph definition is inferred for Weather or ETTm1.",
+    "No exact hyperparameters, checkpoint mappings, or seed values are invented."
+  ],
+  "checkpoint_inventory": [
+    {
+      "path": "experiments/clean_baseline/PEMS03_FEDformer_seed2026/best_model.pth",
+      "sha256": "b4f4085e1baf3f271a657b7333b0afd5683d5a8feb3127fcdc4e005626c6481c",
+      "size_bytes": 172690031,
+      "role": "clean_or_other_checkpoint_candidate",
+      "training_status": "NOT_INFERRED_FROM_FILE_EXISTENCE"
+    },
+    {
+      "path": "checkpoints/attacker_PEMS03.pth",
+      "sha256": "165c4c3eca9775e6a91c42dc50f4cc92a7d7ae802c977af8f2d5072ca55e1df8",
+      "size_bytes": 2078090,
+      "role": "attacker_checkpoint_candidate",
+      "training_status": "NOT_INFERRED_FROM_FILE_EXISTENCE"
+    },
+    {
+      "path": "checkpoints/attacker_PEMS04.pth",
+      "sha256": "af15a9eddd81e334d511dce68aa52f2d222f0ba910d4b53fbe3169ec64ec2265",
+      "size_bytes": 2076862,
+      "role": "attacker_checkpoint_candidate",
+      "training_status": "NOT_INFERRED_FROM_FILE_EXISTENCE"
+    },
+    {
+      "path": "checkpoints/attacker_PEMS08.pth",
+      "sha256": "cb6365500fe782d7350152f8c41556fd0327e5b65b8075b7a9f534ed8307f880",
+      "size_bytes": 2076670,
+      "role": "attacker_checkpoint_candidate",
+      "training_status": "NOT_INFERRED_FROM_FILE_EXISTENCE"
+    }
+  ],
+  "training_script_inventory": [
+    "paper_a/baselines/train_clean_baseline.py",
+    "paper_a/core/clean_baseline.py",
+    "scripts/paper_a/baselines/train_clean_baseline.py",
+    "scripts/paper_a/gradient_matching/gm03b08_validate_attacker_trigger_parity.py",
+    "scripts/paper_a/gradient_matching/gm03b13a_training_policy_spec.py"
+  ],
+  "interpretation_limits": [
+    "A discovered script is not proof that its training protocol is correct or complete.",
+    "A discovered checkpoint is not proof of dataset/seed coverage.",
+    "A model role in the proposed matrix is not proof that its implementation exists.",
+    "The six ablation mappings require an explicit plan-to-experiment crosswalk before execution."
+  ]
+}

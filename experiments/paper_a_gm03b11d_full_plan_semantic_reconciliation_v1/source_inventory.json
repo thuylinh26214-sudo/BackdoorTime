@@ -1,0 +1,506 @@
+[
+  {
+    "path": "RESEARCH_TRACKER/snapshots/analyze_v2_magnitude_direction_ablation_pre_fix.py",
+    "sha256": "1e3919d9765b31f4d1e9b7ea1406016b2bcc32d47535fb906a82118884e380cb"
+  },
+  {
+    "path": "analyze_raw_unit_observation_bootstrap_v1.py",
+    "sha256": "74baa279235f5dfb1dd55f43b0f458e346eb2aaf345fce858b787d907ab7d62a"
+  },
+  {
+    "path": "analyze_raw_unit_observation_loo_v1.py",
+    "sha256": "e531224f6cfe8a28a43cac9c5cae8b671d6663680903f0c4ce4dcc95d903cb62"
+  },
+  {
+    "path": "analyze_raw_unit_paired_rank_statistics.py",
+    "sha256": "dd2adeee40a062a3a86ade607b160f7d8dbe7e57b32a34508c80f3b987a39232"
+  },
+  {
+    "path": "analyze_raw_unit_partition_monte_carlo_v2.py",
+    "sha256": "5dba7bb26674868e43d7bd1dac78b997f1193150850f3aff18b69d7e74c0736c"
+  },
+  {
+    "path": "analyze_raw_unit_principal_rank_statistics.py",
+    "sha256": "82d2c1e81904e5c32335be6e038c23b50d6fada3bbfa77b8ec38c9373bf3b0df"
+  },
+  {
+    "path": "attack.py",
+    "sha256": "35d084c632b00275037cc72376d032cb1ed4db66c064b35bc18a59ead8366a4c"
+  },
+  {
+    "path": "audit_dual_projection_direct.py",
+    "sha256": "8e42e8058063908ff596be451b24f4fc75677f41c39fbb71b44bc122f2e36e80"
+  },
+  {
+    "path": "audit_independent_gradient_vectors_v1.py",
+    "sha256": "3d248b564e58eefc9f24fb0132f564be74eb6140705dc13b6cb9655ce464d05c"
+  },
+  {
+    "path": "audit_partition_mc_v2.py",
+    "sha256": "23e64171679761ef6684f23761e698639f02944737deed10cfad64072fb67767"
+  },
+  {
+    "path": "audit_raw_unit_observation_loo_v1.py",
+    "sha256": "e3545998940c3c0429b510d031ff12b617b01301826cfb168606f02746ad82a6"
+  },
+  {
+    "path": "compare_functional_operators.py",
+    "sha256": "29d70a3b171a2242eda83adcd69cc4fa4c5922d61cd09c7aa38f76a813b72072"
+  },
+  {
+    "path": "compare_functional_operators_abc.py",
+    "sha256": "73612c5c1c6e005cbbc56f2bc6af0310151d8c31937477f082869fe18a456ece"
+  },
+  {
+    "path": "compare_v2_centered_uncentered_dual_evaluation.py",
+    "sha256": "24cda971179ed5b3c620ab9782e2a7543a18eea43a93689e09d7581607161d3f"
+  },
+  {
+    "path": "compare_v2_independent_raw_unit.py",
+    "sha256": "72adf72bbf43266baa248e3889787be437f81b12cc3b1e42c289bba3bff12fba"
+  },
+  {
+    "path": "dataset.py",
+    "sha256": "1771079067ff6fbbc224d87c215bb94d5fbfaf4248eab47c509327a5c5a30037"
+  },
+  {
+    "path": "diagnose_functional_gradients.py",
+    "sha256": "c65fa2b713953ebdee0693d6f574fde870b8f410af9f1975c9c8dfdd105ee71f"
+  },
+  {
+    "path": "diagnose_functional_gradients_multibatch.py",
+    "sha256": "35cb4323e8bd499c63ebdebdf9f0f93e4213b6fdc9f52ff023f791a20c4f195d"
+  },
+  {
+    "path": "diagnose_functional_target_quality.py",
+    "sha256": "191ab61051d238884ce0087d1179b82cd6fd87b39712b38b7aec99c5d61d6027"
+  },
+  {
+    "path": "diagnose_unit_residual_test2.py",
+    "sha256": "8209f3df94dd7cfcacb7cdde2059cd315da1b2417c9c9c7198ad84d8177dd0d6"
+  },
+  {
+    "path": "forecast_models/Autoformer.py",
+    "sha256": "d2d369717ca1032b98a3de7d51f3b5e16eb11eca046271bc67e6e625571d27d5"
+  },
+  {
+    "path": "forecast_models/FEDformer.py",
+    "sha256": "e9a74d20b8b9ef5a9dccb6c2a82727af0bbb8ac96d1aa33d29356d804f5bade3"
+  },
+  {
+    "path": "forecast_models/TimesNet.py",
+    "sha256": "1a8f96622c3b9d75f09a70563c1a37885d691106ddef87ee5b53206494029ff0"
+  },
+  {
+    "path": "forecast_models/__init__.py",
+    "sha256": "f93a435863a3ec6fbdfbbabd1fdb42ff718128cb8a708874cce3f6abc1003e44"
+  },
+  {
+    "path": "forecast_models/layers/AutoCorrelation.py",
+    "sha256": "35fc23e552419a53ebf12de5eb39a276aeb379f3f49ad5cf85ad0527a8c18feb"
+  },
+  {
+    "path": "forecast_models/layers/Autoformer_EncDec.py",
+    "sha256": "48745b4bb647355e9845792a855df9c59fd7df7fcc664c765351fec390c4073e"
+  },
+  {
+    "path": "forecast_models/layers/Conv_Blocks.py",
+    "sha256": "8ea9433d885d00f0d3c9beed0289f2c2fdb8715c63393f676ba5c304ecd5948f"
+  },
+  {
+    "path": "forecast_models/layers/Embed.py",
+    "sha256": "17e7c3577324c41a0da427a199c955b782fde905aabb1f7cbc3c4e15ebd4ae35"
+  },
+  {
+    "path": "forecast_models/layers/FourierCorrelation.py",
+    "sha256": "cb42c1649990d708192136cd1c34ea8e15314df1fd427408da75029219931a30"
+  },
+  {
+    "path": "forecast_models/layers/MultiWaveletCorrelation.py",
+    "sha256": "cf0b8faf45a1b7fab4a3c1c521623c0762e2f9d7375b20ba9a9acd2142747342"
+  },
+  {
+    "path": "forecast_models/layers/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "gm01_preflight.py",
+    "sha256": "e933082a18447e0e32a8b99f7bffdc4751848ca203ca6f10fd62086cc0458fc7"
+  },
+  {
+    "path": "paper_a/analysis/__init__.py",
+    "sha256": "e191b614c411cefcdb03e914a4f64cf5df3c466e39057100852331a25e115835"
+  },
+  {
+    "path": "paper_a/analysis/analyze_v2_magnitude_direction_ablation.py",
+    "sha256": "c9392ea250f12e39d8a128a92da237fc19f6b4a62d46772c77a2a1503dc60499"
+  },
+  {
+    "path": "paper_a/baselines/train_clean_baseline.py",
+    "sha256": "e6abadcfb0d7d3fb425b5502cd2102bc7c9d7de7ac62ce1377684f4f14bde4cd"
+  },
+  {
+    "path": "paper_a/checks/test_clean_label.py",
+    "sha256": "411529a9b19752c5fabacc954323d1862ba04dc86512eeb55ea7df88a21510ab"
+  },
+  {
+    "path": "paper_a/checks/verify_clean_run.py",
+    "sha256": "b6cc87f53f165a00040707be00ebde3a7dbd578e124e034abb2ddd56c5c17437"
+  },
+  {
+    "path": "paper_a/checks/verify_gradient_archive.py",
+    "sha256": "b04dd32c8c96176d6f87e70e8544d7a79d65e72f602fa7a214f937e94574f830"
+  },
+  {
+    "path": "paper_a/checks/verify_layout.py",
+    "sha256": "8d0cf89174f666d4bbf14d2820a0649c94e8fcecd90604094488d4d241a025e7"
+  },
+  {
+    "path": "paper_a/clean_gradients/__init__.py",
+    "sha256": "8ab8f4f14a5a3c1a4a4144d93d097f58c6b7c64219a7e54721ca6bec97b38d3a"
+  },
+  {
+    "path": "paper_a/core/clean_baseline.py",
+    "sha256": "cb85d7259d27872c7a9aa7403cad7006f1c7ee8e211ad6b464352c956c688309"
+  },
+  {
+    "path": "paper_a/core/provenance.py",
+    "sha256": "bc9a1fdb4f5ea75b3c237c8768547057de45c4ea789f2e3ac2e9e51084a06956"
+  },
+  {
+    "path": "paper_a/evaluation/verify_clean_run.py",
+    "sha256": "6589602dc8d7312fda989f9b6989cd4759cfca8335522b9dfa1ac7a0763ce5b5"
+  },
+  {
+    "path": "paper_a/gradient_geometry/verify_gradient_archive.py",
+    "sha256": "97564bf3c68ed03ae8f3c2510a138c11779ac22ddd90b7d62cd25e0a5c82528f"
+  },
+  {
+    "path": "paper_a/provenance.py",
+    "sha256": "970d00b55783b8011c5cc7bde4ae45e66ab5c5ad2ddac021edb67345306560af"
+  },
+  {
+    "path": "project_functional_c_gradients.py",
+    "sha256": "beb42eb5f62695840541eb89708885b3ebca4e3873ca21f9a36484203ce8f5c9"
+  },
+  {
+    "path": "run.py",
+    "sha256": "b372651fd61cf980b14b5f359a13b614c051728014747c142544486ac6994a76"
+  },
+  {
+    "path": "scripts/archive/compare_functional_operators_fp32_backup.py",
+    "sha256": "40d29c7734ddf56b248b18cac01f2a78dd354863341270aed64c4698397aa9f4"
+  },
+  {
+    "path": "scripts/maintenance/inventory.py",
+    "sha256": "13bd1d6637da62011592dd6d1e6f196a93cfbf8e0f53dc78919224e429892eb2"
+  },
+  {
+    "path": "scripts/maintenance/verify_layout.py",
+    "sha256": "1fc818ca8e3405754399dd7dd42d2c01c6bb2ad5de1c713745bb436895f8cb50"
+  },
+  {
+    "path": "scripts/paper_a/baselines/train_clean_baseline.py",
+    "sha256": "ac69cff9a51e435f48a491ce3a044bc8710226acaeac5180d2622809a3a07ea0"
+  },
+  {
+    "path": "scripts/paper_a/diagnostics/influence/analyze_raw_unit_leave_one_gradient_out.py",
+    "sha256": "e65b4b3719e01fa8971e472e1f8ac4417ae95267bdbde01291214909ef53aad6"
+  },
+  {
+    "path": "scripts/paper_a/diagnostics/influence/analyze_v2_absolute_batch_influence.py",
+    "sha256": "c5814561e1fe46e8dddec4e19d8ef535f1bb6f1f9f6e12d8e79a5ee1b6a7d6fd"
+  },
+  {
+    "path": "scripts/paper_a/diagnostics/influence/analyze_v2_leave_one_out_ranks.py",
+    "sha256": "110cb3f5f2856b3ab3f9cf32c3775aeaf9b4fe484694f1a55e11e6e245bdb119"
+  },
+  {
+    "path": "scripts/paper_a/diagnostics/influence/analyze_v2_leave_one_sample_out.py",
+    "sha256": "8b2196e033291c5429f23613785766d294837cf3800ce86f2838c0ffffd5ba78"
+  },
+  {
+    "path": "scripts/paper_a/diagnostics/influence/analyze_v2_magnitude_direction_ablation.py",
+    "sha256": "8c0310adf0421a93bd0133062615b7596e7e8d0affd4d962144be542834b3c8e"
+  },
+  {
+    "path": "scripts/paper_a/diagnostics/influence/diagnose_batch45_independence.py",
+    "sha256": "ecdf3219ffd07bb9bc6ca82a135b37769885c657615b680fef9f88b83c903607"
+  },
+  {
+    "path": "scripts/paper_a/diagnostics/influence/diagnose_v2_counterfactual_subspace.py",
+    "sha256": "bbb2e023378d40b24ddbec06e49ce9aa2da085fffc7e3ee495f24b55e942d0c2"
+  },
+  {
+    "path": "scripts/paper_a/diagnostics/influence/diagnose_v2_influential_samples.py",
+    "sha256": "c9232c193c651632eec0c08c24351c31c756bfc4271676fabb33d034bc1ea322"
+  },
+  {
+    "path": "scripts/paper_a/diagnostics/influence/diagnose_v2_influential_samples_shared_graph.py",
+    "sha256": "a4de1756054985238af6f5f70c4b94b9c70d7a51f1ca6359c9e3a6d6ff0cdeca"
+  },
+  {
+    "path": "scripts/paper_a/diagnostics/influence/diagnose_v2_leave_one_sample_out.py",
+    "sha256": "238b4acba4673870805ec02011041daa914e82cc35bdc3c4778218e0ae783e1b"
+  },
+  {
+    "path": "scripts/paper_a/diagnostics/influence/diagnose_v2_random20_counterfactual.py",
+    "sha256": "cdf421fbd99c807505fb83f2d7a20faf682b12f393f5702190a8825c0a75675d"
+  },
+  {
+    "path": "scripts/paper_a/diagnostics/influence/test_v2_leave_one_batch_out.py",
+    "sha256": "ea45441743413a938031b16a59a9892db0c5ea4cacc3f803db58b8a781585e8d"
+  },
+  {
+    "path": "scripts/paper_a/diagnostics/influence/verify_counterfactual_angles.py",
+    "sha256": "45d612f21a38c50258a9cd73f8d46c8e15843ae134c51edf2170624104eac209"
+  },
+  {
+    "path": "scripts/paper_a/evaluation/verify_clean_run.py",
+    "sha256": "9ddaa0ff875a4828d71afb9d635f819f6ec8cfbf82f321a5b22dcd27ebd58c86"
+  },
+  {
+    "path": "scripts/paper_a/gradient_geometry/clean_gradients/build_clean_gradient_basis.py",
+    "sha256": "b0c4b05f4bc618f865583e3e43ae1b61cdaf772b91f57c317d64cb36d1733e81"
+  },
+  {
+    "path": "scripts/paper_a/gradient_geometry/clean_gradients/build_clean_gradient_basis_v2.py",
+    "sha256": "ddded48b8c3bbb1ec364e8f6954ae702a84e9485ec34da308a0acf77ac12d306"
+  },
+  {
+    "path": "scripts/paper_a/gradient_geometry/clean_gradients/build_clean_gradient_subspace.py",
+    "sha256": "f6ac75d5284d6d19ea0b114d0a35d6628952bc390b8d37c16079f098a21c9571"
+  },
+  {
+    "path": "scripts/paper_a/gradient_geometry/clean_gradients/build_clean_gradient_subspace_v2.py",
+    "sha256": "4a401a03b29c110ff5c55e6ac0d9996aa66189d188707df0ea77c3810d1fe7e1"
+  },
+  {
+    "path": "scripts/paper_a/gradient_geometry/clean_gradients/collect_independent_clean_gradients_v1.py",
+    "sha256": "0119448f32630ceca391369708e1324c2448c5406add639d3a4d2fa9475df9ad"
+  },
+  {
+    "path": "scripts/paper_a/gradient_geometry/clean_gradients/prepare_subspace_v2_indices.py",
+    "sha256": "97dcf24051d4a3716f1ab804596b081774c54a21e36b0e184a51cb86d28bcfd9"
+  },
+  {
+    "path": "scripts/paper_a/gradient_geometry/geometry/analyze_raw_unit_gradient_contributions.py",
+    "sha256": "489cffcfd1923a812f3b9cbc2f54baf09ed2fe1e78ef89772892fac108d1ef39"
+  },
+  {
+    "path": "scripts/paper_a/gradient_geometry/geometry/analyze_v2_hybrid_vs_uncentered_angles.py",
+    "sha256": "776b72ea628fb1333b237234df8f5832fc76bfcd6318eff294df6680e0c88be7"
+  },
+  {
+    "path": "scripts/paper_a/gradient_geometry/geometry/analyze_v2_mean_gradient_direction.py",
+    "sha256": "9cbec0e7471f9512b2f66a793da684c033842e5fc7b1913a8a7759f738be5f26"
+  },
+  {
+    "path": "scripts/paper_a/gradient_geometry/geometry/analyze_v2_orthogonalized_mean_contribution.py",
+    "sha256": "6ed11d068aaebd173043da5b7fefdb489c7018814ce0a5daddd50cd93e462223"
+  },
+  {
+    "path": "scripts/paper_a/gradient_geometry/geometry/compare_v2_centered_uncentered.py",
+    "sha256": "6312ba86a52796cfdf08f31c3f51c98d685df08f5384623d64d85dff4d6a76f0"
+  },
+  {
+    "path": "scripts/paper_a/gradient_geometry/geometry/compare_v2_centered_uncentered_independent.py",
+    "sha256": "3b057e2211145063d06f515462a8826b43eef9e354e5b3143a517ce2c0fa6659"
+  },
+  {
+    "path": "scripts/paper_a/gradient_geometry/geometry/compare_v2_independent_raw_unit.py",
+    "sha256": "c51082f6d295d1627f34c0cecf98f0e6091103485055f5aa63c3e06f8a27cd96"
+  },
+  {
+    "path": "scripts/paper_a/gradient_geometry/stability/analyze_v2_hybrid_stability.py",
+    "sha256": "8f6fc3dde95c6a7ccb7e1abce133bfa242a38bfffc8f3f47756a62ac263ddb20"
+  },
+  {
+    "path": "scripts/paper_a/gradient_geometry/stability/analyze_v2_principal_angle_ranks.py",
+    "sha256": "bb0f17c6902e0542bacbc25991b4190a7ec5bd6f864d7acbffcb0ce3d4765b2f"
+  },
+  {
+    "path": "scripts/paper_a/gradient_geometry/stability/analyze_v2_rankwise_paired_statistics.py",
+    "sha256": "b3f47d2ee05e963985a91d304adce3ff69394ead857d997ec1cf7ca4155b3652"
+  },
+  {
+    "path": "scripts/paper_a/gradient_geometry/stability/analyze_v2_statistical_convergence.py",
+    "sha256": "afac9109c9a562263dfbe1b2dd5915ec4aca663a028576408b654836470bf6b2"
+  },
+  {
+    "path": "scripts/paper_a/gradient_geometry/stability/test_v2_full_vs_half_stability.py",
+    "sha256": "6ac850dcdf886031356f0699dbfcc7c7127370a7a49be8de14f4344ca13b822b"
+  },
+  {
+    "path": "scripts/paper_a/gradient_geometry/stability/test_v2_split_half_rankwise_raw_unit.py",
+    "sha256": "2aef35f50c7a9db4ec3b6b300223d92c46a35ba487deea5732c6275be4fd0dfc"
+  },
+  {
+    "path": "scripts/paper_a/gradient_geometry/stability/test_v2_split_half_stability.py",
+    "sha256": "1352a060e83e0213d3f247a70b20db4492ff1ce41b5f74e8c048fccd4d9afa8a"
+  },
+  {
+    "path": "scripts/paper_a/gradient_geometry/verify_gradient_archive.py",
+    "sha256": "13a475b34b715ea778a936b6a84993813904c4692921a42f6dc1326aa4bb217c"
+  },
+  {
+    "path": "scripts/paper_a/gradient_matching/gm01_full_higher_order.py",
+    "sha256": "160b2148138263c6b7de3e0a4c4a6acc25be0a34640c50903c2df5584cd2e43d"
+  },
+  {
+    "path": "scripts/paper_a/gradient_matching/gm01_preflight.py",
+    "sha256": "5ca79ae3146416e4caed8f72e9b5437f21c775b4d093d75500973ed8781eaf6d"
+  },
+  {
+    "path": "scripts/paper_a/gradient_matching/gm02_functional_targets.py",
+    "sha256": "8d1c1c07b64c5c1c7c83c887a514f253a0168aea28e1cf52f4d87119d25f1e6d"
+  },
+  {
+    "path": "scripts/paper_a/gradient_matching/gm02a_real_data_integration.py",
+    "sha256": "91ae397bf483dfbab216fe1c5b8010d4805f4c446a45daed5431284a40d5c65c"
+  },
+  {
+    "path": "scripts/paper_a/gradient_matching/gm02a_sensitivity_diagnostic.py",
+    "sha256": "d258d2868209a27984703e9ae4594997d9d8a0526d9936d7bd50dfd8a49774d1"
+  },
+  {
+    "path": "scripts/paper_a/gradient_matching/gm02a_test_functional_targets.py",
+    "sha256": "19356e8aa1f546e34b974f7e3d48023e5792ff7253b067668527efcb0cbe8b12"
+  },
+  {
+    "path": "scripts/paper_a/gradient_matching/gm03a_delta_gradient_preflight.py",
+    "sha256": "688fb6f9737f0a23982741d0f69b4a3986217629de351b4c63cd3e2ab6889972"
+  },
+  {
+    "path": "scripts/paper_a/gradient_matching/gm03a_fd2_numerical_validation.py",
+    "sha256": "1291c6532df259e96f72aafcd6a65afb40ac851b35aa0dead37a81d20542ebe4"
+  },
+  {
+    "path": "scripts/paper_a/gradient_matching/gm03b00c01_empirical_reference.py",
+    "sha256": "2887cccb2c170587afd7f50d11aefe941cfaae8644294267730b33b1a11a2fd2"
+  },
+  {
+    "path": "scripts/paper_a/gradient_matching/gm03b00c02_raw_normalized_chain_rule.py",
+    "sha256": "44a3a2ef4cf9b51b84a442e438615cc3554187e996aadab7d4ea2a9a5456824f"
+  },
+  {
+    "path": "scripts/paper_a/gradient_matching/gm03b01_bounded_delta_optimization.py",
+    "sha256": "5daf9a7ec1b53998950e75af8ab2d595fddc459919fef21368cab8ed6d16524a"
+  },
+  {
+    "path": "scripts/paper_a/gradient_matching/gm03b01r_raw_delta_optimization.py",
+    "sha256": "73f93515568e89efe457f82e18e17dd5898df3c33f40acef05d5772369486882"
+  },
+  {
+    "path": "scripts/paper_a/gradient_matching/gm03b02a_empirical_scale_grid.py",
+    "sha256": "47fa78b76bb3ab812d3ada0b05cd9c822a5934fbd7945e38b5eb26ae48fa7134"
+  },
+  {
+    "path": "scripts/paper_a/gradient_matching/gm03b02b_budget_calibration_evidence.py",
+    "sha256": "f7066139b686a054a0bc967072302dba2142b3ba6ca222f87302f78fa1dfc7f3"
+  },
+  {
+    "path": "scripts/paper_a/gradient_matching/gm03b02c_budget_selection_protocol.py",
+    "sha256": "2c6049768ff702811e609f8c6061bef418c6c2867a88f8ae5a26ed40970af635"
+  },
+  {
+    "path": "scripts/paper_a/gradient_matching/gm03b02e_support_spec_validation.py",
+    "sha256": "868cc8c9e6e82842aa9e6bc48362a9a128c8d2fd0ba7bda0a2ba9328710d978f"
+  },
+  {
+    "path": "scripts/paper_a/gradient_matching/gm03b03_window_level_delta.py",
+    "sha256": "f1bb42d8f7ac56faaa2ed2a8cf8b0f75005eff14cf5354456cedd32aba646fd0"
+  },
+  {
+    "path": "scripts/paper_a/gradient_matching/gm03b04_real_dataset_sparse_delta.py",
+    "sha256": "a5cd489ab19d9c4b5746d5e20e437ac78c7a8dad7302fe099161417da67fd808"
+  },
+  {
+    "path": "scripts/paper_a/gradient_matching/gm03b05_sparse_delta_finite_difference.py",
+    "sha256": "f2b0fdb9f27b80706d55ec42860d26e31609e7ac5e801d99f082102e686dca35"
+  },
+  {
+    "path": "scripts/paper_a/gradient_matching/gm03b07_reconstruct_tgrgcn.py",
+    "sha256": "bd9c3dc2caad91623d085f53826cb6878193b1564434967531cf30ede69c09fc"
+  },
+  {
+    "path": "scripts/paper_a/gradient_matching/gm03b08_validate_attacker_trigger_parity.py",
+    "sha256": "6a102239db179bfcdcd1b80c9591ffaf3e34b2aa08f16604f18a273a11dc4e00"
+  },
+  {
+    "path": "scripts/paper_a/gradient_matching/gm03b09_provenance_reconciliation.py",
+    "sha256": "c81e77b9b8df667afcde56833410431774591643648572ac498778dc11362b57"
+  },
+  {
+    "path": "scripts/paper_a/gradient_matching/gm03b10_trigger_aware_equation2.py",
+    "sha256": "93c660de2e9826d3a3ad6dd274ffe78e067f7564696a6a8debad7928d6659b27"
+  },
+  {
+    "path": "scripts/paper_a/gradient_matching/gm03b11b_plan_conformance_audit.py",
+    "sha256": "9af98cd693aaefff4c0d4a5d639950c93abd83ef05ce4ceff6ce387ec8264bb1"
+  },
+  {
+    "path": "scripts/paper_a/gradient_matching/gm03b11c_research_decision_reconciliation.py",
+    "sha256": "21f7f64d9dd98c9efc7158115843270bb5f507ee27153c4f07533e681ceb2b07"
+  },
+  {
+    "path": "scripts/paper_a/gradient_matching/gm03b11d_full_plan_semantic_reconciliation.py",
+    "sha256": "d787950719b3a64d66491f33eff75c9d533506a72ff0453681e1c6545cabae18"
+  },
+  {
+    "path": "test_operator_c_quality.py",
+    "sha256": "59752987067eddb923e8dff28147ce2d727f645f6d584360cfec4aca3e86137e"
+  },
+  {
+    "path": "test_sparse_inject_clean_label.py",
+    "sha256": "82d335bceeb8bbe744cf1aebdee21c8cd28f74eb07fd4a572e4b5e5ac6d52bc5"
+  },
+  {
+    "path": "tests/__init__.py",
+    "sha256": "dcd7f82a00ec26a2767168bbf833e21705e158c6fcbd2fcae799fc43836d768a"
+  },
+  {
+    "path": "tests/test_clean_label.py",
+    "sha256": "e009cd6d627301b04528fd5f0c8143dd9aca54ab9c20f9a6997b51c1fcdd5490"
+  },
+  {
+    "path": "tests/test_research_smoke.py",
+    "sha256": "d885a300be2d3a4410f489cadb9fddcf6da05b2683087276efd22b490eb59810"
+  },
+  {
+    "path": "tests/test_sparse_inject.py",
+    "sha256": "a6349022dfa74353457443778e0a4d4aa578f5e80006a86ce882d29367c1626e"
+  },
+  {
+    "path": "timefeatures.py",
+    "sha256": "319b3da2ef15ccae95162b1b4f4a9a0b0da63fa0062a7f6006a06dd567258d85"
+  },
+  {
+    "path": "trainer.py",
+    "sha256": "7d70def7405a50a4a7c30f24013d70af54508dc87113aaa5cde5c9416e884b52"
+  },
+  {
+    "path": "trigger.py",
+    "sha256": "40e914682b81d50157037e233039e729baa6a0d2d749867d8733751d9ab6f0a2"
+  },
+  {
+    "path": "validate_functional_c_projection.py",
+    "sha256": "b5c2140de98841f7aa82247362f480857fe1efc3d373b615c00c7b1a0522d818"
+  },
+  {
+    "path": "validate_functional_c_projection_v2.py",
+    "sha256": "7656ac6af0b42e7ee7d315a0bc9d1ee4174e2023bdcf66e386c8ad74b8bcb49e"
+  },
+  {
+    "path": "validate_functional_c_projection_v2_test2_raw.py",
+    "sha256": "035a8215bd41ced1c2c47f20b93f35140b6369c2bae32915d09daf0cf20692cd"
+  },
+  {
+    "path": "validate_functional_c_projection_v2_test2_unit.py",
+    "sha256": "d8fe3ba53ec02610d0b0a5bbb4b3af49637e7b56734134b5643532e8cec1aa49"
+  },
+  {
+    "path": "validate_functional_c_projection_v2_unit.py",
+    "sha256": "f989764be470163947abca7fb4e5959c9b63b9d3ff8b2a3497e755e2f6075456"
+  }
+]

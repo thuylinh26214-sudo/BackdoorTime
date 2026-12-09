@@ -51,71 +51,113 @@ def load_raw_data(dataset_config):
         raise ValueError('Dataset not supported')
 
 
+
 class TimeDataset(Dataset):
-    def __init__(self, raw_data, mean, std, device, num_for_hist=12, num_for_futr=12, timestamps=None):
-        # todo: use config to replace all the parameters
-        """
-        :param raw_data: for input, the raw data, shape (T, n, c), T: time span, n: sensor number, c: channels number
-            for storage, the target pattern, shape (n, c, T)
-        :param mean: the mean value of the raw data
-        :param std: the standard deviation of the raw data
-        :data: the clean data
-        :poisoned_data: the poisoned data for attack
-        """
+    def __init__(
+        self, raw_data, mean, std, device,
+        num_for_hist=12, num_for_futr=12, timestamps=None
+    ):
         self.device = device
         self.data = raw_data
         self.use_timestamp = timestamps is not None
+
         if self.use_timestamp:
             self.timestamps = time_features(timestamps)
             self.timestamps = self.timestamps.transpose(1, 0)
-            self.timestamps = torch.from_numpy(self.timestamps).float().to(self.device)
+            self.timestamps = torch.from_numpy(
+                self.timestamps
+            ).float().to(self.device)
         else:
             self.timestamps = None
 
-        # permutate the data to (n, c, T)
+        # Convert data from (T, n, c) to (n, c, T)
         if len(self.data.shape) == 2:
-            self.data = self.data.reshape(self.data.shape[0], self.data.shape[1], 1)
-        self.data = np.transpose(self.data, (1, 2, 0)).astype(np.float32)
-        self.data = torch.from_numpy(self.data).float().to(self.device)
+            self.data = self.data.reshape(
+                self.data.shape[0],
+                self.data.shape[1],
+                1
+            )
 
-        self.init_poison_data()
+        self.data = np.transpose(
+            self.data, (1, 2, 0)
+        ).astype(np.float32)
+
+        self.data = torch.from_numpy(
+            self.data
+        ).float().to(self.device)
 
         self.std = float(std)
         self.mean = float(mean)
         self.num_for_hist = num_for_hist
         self.num_for_futr = num_for_futr
 
+        # Initialize poisoned copy
+        self.init_poison_data()
+
         print('shape of data:', self.data.shape)
 
-    def __len__(self):
-        return self.data.shape[-1] - self.num_for_hist - self.num_for_futr + 1
-
-    def __getitem__(self, idx):
-        """
-        :param idx: the index of the data
-        :return:
-        """
-        data = self.poisoned_data[:, 0:1, idx:idx + self.num_for_hist]
-        data = self.normalize(data)
-
-        poisoned_target = self.poisoned_data[:, 0, idx + self.num_for_hist:idx + self.num_for_hist + self.num_for_futr]
-
-        clean_target = self.data[:, 0, idx + self.num_for_hist:idx + self.num_for_hist + self.num_for_futr]
-        if not self.use_timestamp:
-            return data, poisoned_target, clean_target, idx
-        else:
-            input_stamps = self.timestamps[idx:idx + self.num_for_hist]
-            target_stamps = self.timestamps[idx + self.num_for_hist:idx + self.num_for_hist + self.num_for_futr]
-            return data, poisoned_target, clean_target, input_stamps, target_stamps, idx
-
     def init_poison_data(self):
-        self.poisoned_data = torch.clone(self.data).detach().to(self.device)
+        self.poisoned_data = self.data.clone().detach()
 
     def normalize(self, data):
         return (data - self.mean) / self.std
 
     def denormalize(self, data):
         return data * self.std + self.mean
+
+    def __len__(self):
+        return (
+            self.data.shape[-1]
+            - self.num_for_hist
+            - self.num_for_futr
+            + 1
+        )
+
+    def __getitem__(self, idx):
+        """
+        Clean-label dataset:
+        - Input can be poisoned.
+        - Future labels always come from clean data.
+        """
+
+        # Input: poisoned data
+        data = self.poisoned_data[
+            :, 0:1,
+            idx:idx + self.num_for_hist
+        ]
+        data = self.normalize(data)
+
+        # Future: always clean data
+        clean_target = self.data[
+            :, 0,
+            idx + self.num_for_hist:
+            idx + self.num_for_hist + self.num_for_futr
+        ]
+
+        # Training labels remain clean
+        training_target = clean_target.clone().detach()
+
+        if not self.use_timestamp:
+            return data, training_target, clean_target, idx
+
+        input_stamps = self.timestamps[
+            idx:idx + self.num_for_hist
+        ]
+
+        target_stamps = self.timestamps[
+            idx + self.num_for_hist:
+            idx + self.num_for_hist + self.num_for_futr
+        ]
+
+        return (
+            data,
+            training_target,
+            clean_target,
+            input_stamps,
+            target_stamps,
+            idx
+        )
+
 
 
 class AttackEvaluateSet(TimeDataset):

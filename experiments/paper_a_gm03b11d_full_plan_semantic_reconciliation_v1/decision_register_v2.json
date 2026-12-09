@@ -1,0 +1,278 @@
+{
+  "experiment": "GM03B11D",
+  "status": "PENDING_USER_DECISIONS",
+  "source_decision_register": "GM03B11C decision_register.json",
+  "decision_ids_expected": [
+    "D01",
+    "D02",
+    "D03",
+    "D04",
+    "D05",
+    "D06"
+  ],
+  "decision_ids_observed": [
+    "D01",
+    "D02",
+    "D03",
+    "D04",
+    "D05",
+    "D06"
+  ],
+  "unresolved_decisions": [
+    "D01",
+    "D02",
+    "D03",
+    "D04",
+    "D05",
+    "D06"
+  ],
+  "decisions": [
+    {
+      "id": "D01",
+      "field": "nonnegative_domain_constraint",
+      "plan_status": "NOT_EXPLICITLY_SPECIFIED",
+      "plan_reference": "Section 2 and Equation (1)",
+      "plan_requirement": "Raw perturbation is L-infinity bounded. The Plan does not explicitly impose a nonnegative-domain constraint.",
+      "approved_value": null,
+      "user_decision_required": true
+    },
+    {
+      "id": "D02",
+      "field": "perturbation_support",
+      "plan_status": "STRUCTURE_SPECIFIED_SELECTION_PENDING",
+      "plan_reference": "Section 2, Equation (1), GM-03B-02E support_spec.json",
+      "plan_requirement": "Seed variables S and attacked temporal windows T_ATK, subject to alpha_S and alpha_T.",
+      "support_structure": {
+        "seed": {
+          "symbol": "S",
+          "definition": "S subset of {0,...,N-1}",
+          "fraction_symbol": "alpha_S",
+          "cardinality_constraint": "|S| <= floor(alpha_S * N)",
+          "selected": false,
+          "selected_fraction": null
+        },
+        "temporal": {
+          "symbol": "W_ATK",
+          "definition": "W_ATK subset of {0,...,M-1}",
+          "fraction_symbol": "alpha_T",
+          "cardinality_constraint": "|W_ATK| <= floor(alpha_T * M)",
+          "selected": false,
+          "selected_fraction": null,
+          "denominator": 15701
+        },
+        "delta_shape": [
+          15701,
+          358,
+          1,
+          12
+        ],
+        "delta_index_order": [
+          "training_window",
+          "sensor",
+          "channel",
+          "input_time"
+        ],
+        "support_constraint": "delta[j,i,0,h] = 0 if j not in W_ATK or i not in S",
+        "independent_per_window": true
+      },
+      "approved_value": null,
+      "user_decision_required": true
+    },
+    {
+      "id": "D03",
+      "field": "distortion_acceptance_criterion",
+      "plan_status": "NOT_SPECIFIED",
+      "plan_reference": "Section 3.1, Equation (1)",
+      "plan_requirement": "The Plan specifies an L-infinity perturbation bound but no separate input-distortion acceptance criterion.",
+      "approved_value": null,
+      "user_decision_required": true
+    },
+    {
+      "id": "D04",
+      "field": "budget_selection_rule",
+      "plan_status": "PROCEDURE_PARTIALLY_SPECIFIED",
+      "plan_reference": "GM-03B-02C budget_selection_protocol.md",
+      "plan_requirement": "Evaluate empirical candidate scales and optimization performance, record rationale, and obtain explicit approval. No numerical acceptance threshold is specified.",
+      "approved_value": null,
+      "user_decision_required": true
+    },
+    {
+      "id": "D05",
+      "field": "alpha_S",
+      "plan_status": "SYMBOLIC_BOUND_ONLY",
+      "plan_reference": "Section 2 and Equation (1)",
+      "plan_requirement": "|S| / N <= alpha_S",
+      "approved_value": null,
+      "user_decision_required": true
+    },
+    {
+      "id": "D06",
+      "field": "alpha_T",
+      "plan_status": "SYMBOLIC_BOUND_ONLY",
+      "plan_reference": "Section 2 and Equation (1)",
+      "plan_requirement": "|T_ATK| / T <= alpha_T",
+      "approved_value": null,
+      "user_decision_required": true
+    }
+  ],
+  "additional_parameters": [
+    {
+      "field": "delta_budget_raw",
+      "symbol": "Delta_delta",
+      "plan_reference": "Equation (1), Equation (2)",
+      "status": "BOUND_DEFINED_VALUE_NOT_SELECTED",
+      "approved_value": null
+    },
+    {
+      "field": "delta_budget_normalized",
+      "symbol": "Delta_delta / train_std",
+      "plan_reference": "GM-03B-02E normalization mapping",
+      "status": "DERIVED_VALUE_PENDING_RAW_BUDGET",
+      "approved_value": null
+    },
+    {
+      "field": "trigger_amplitude_delta",
+      "symbol": "Delta",
+      "plan_reference": "Equation (1)",
+      "status": "BOUND_DEFINED_VALUE_NOT_SELECTED",
+      "approved_value": null
+    },
+    {
+      "field": "spectral_budget_epsilon",
+      "symbol": "epsilon",
+      "plan_reference": "Sections 3.1 and 3.6",
+      "status": "SYMBOL_DEFINED_METRIC_AND_VALUE_PENDING",
+      "approved_value": null,
+      "metric_candidates_in_plan": [
+        "optimal_transport",
+        "KL_over_STFT_bins"
+      ]
+    },
+    {
+      "field": "target_operator",
+      "symbol": "T_psi",
+      "plan_reference": "Sections 2, 3.1 and 3.2",
+      "status": "ATTACKER_CHOSEN_OPERATOR_NOT_SELECTED",
+      "approved_value": null,
+      "nonbinding_plan_examples": [
+        "scale future",
+        "invert trend",
+        "suppress spike"
+      ]
+    },
+    {
+      "field": "projection_rank",
+      "symbol": "r",
+      "plan_reference": "Section 3.3, Equation (3)",
+      "status": "SYMBOL_DEFINED_VALUE_NOT_SELECTED",
+      "approved_value": null
+    },
+    {
+      "field": "projection_tolerance",
+      "symbol": "rho",
+      "plan_reference": "Section 3.3, Equation (3)",
+      "status": "SYMBOL_DEFINED_VALUE_NOT_SELECTED",
+      "approved_value": null
+    },
+    {
+      "field": "graph_definition",
+      "symbol": "G",
+      "plan_reference": "Section 3.5",
+      "status": "GRAPH_SOURCE_NOT_SELECTED",
+      "approved_value": null,
+      "plan_options": [
+        "adjacency",
+        "learned_attention"
+      ]
+    }
+  ],
+  "additional_parameters_pending": [
+    "delta_budget_raw",
+    "delta_budget_normalized",
+    "trigger_amplitude_delta",
+    "spectral_budget_epsilon",
+    "target_operator",
+    "projection_rank",
+    "projection_tolerance",
+    "graph_definition"
+  ],
+  "notation_clarifications": [
+    {
+      "id": "N01",
+      "issue": "Relationship between S and K",
+      "why_unresolved": "Section 3.4 indexes trigger bases by S, while Section 3.5 defines a target set K.",
+      "classification": "PLAN_NOTATION_CLARIFICATION_NOT_A_NEW_SCALAR_PARAMETER"
+    },
+    {
+      "id": "N02",
+      "issue": "T_ATK versus W_ATK",
+      "why_unresolved": "Plan notation and implementation notation differ; equality is not assumed by this audit.",
+      "classification": "IMPLEMENTATION_NOTATION_MAPPING_PENDING"
+    },
+    {
+      "id": "N03",
+      "issue": "Temporal poison-rate denominator",
+      "why_unresolved": "Plan writes denominator T; current support artifact uses 15701 training windows, while training timestamps are 15724.",
+      "classification": "TEMPORAL_INDEX_DOMAIN_PENDING"
+    }
+  ],
+  "target_set_audit": {
+    "plan_symbol": "K",
+    "plan_role": "target set of downstream controllable variables (Section 3.5)",
+    "candidate_source_locations": [
+      "scripts/paper_a/gradient_matching/gm02_functional_targets.py:19",
+      "scripts/paper_a/gradient_matching/gm02_functional_targets.py:30",
+      "scripts/paper_a/gradient_matching/gm02_functional_targets.py:33",
+      "scripts/paper_a/gradient_matching/gm02_functional_targets.py:44",
+      "scripts/paper_a/gradient_matching/gm02_functional_targets.py:55",
+      "scripts/paper_a/gradient_matching/gm02_functional_targets.py:79",
+      "scripts/paper_a/gradient_matching/gm02a_real_data_integration.py:227",
+      "scripts/paper_a/gradient_matching/gm02a_real_data_integration.py:238",
+      "scripts/paper_a/gradient_matching/gm02a_real_data_integration.py:455",
+      "scripts/paper_a/gradient_matching/gm02a_real_data_integration.py:456",
+      "scripts/paper_a/gradient_matching/gm02a_sensitivity_diagnostic.py:227",
+      "scripts/paper_a/gradient_matching/gm02a_sensitivity_diagnostic.py:238",
+      "scripts/paper_a/gradient_matching/gm02a_sensitivity_diagnostic.py:513",
+      "scripts/paper_a/gradient_matching/gm02a_sensitivity_diagnostic.py:514",
+      "scripts/paper_a/gradient_matching/gm02a_test_functional_targets.py:43",
+      "scripts/paper_a/gradient_matching/gm02a_test_functional_targets.py:62",
+      "scripts/paper_a/gradient_matching/gm02a_test_functional_targets.py:65",
+      "scripts/paper_a/gradient_matching/gm02a_test_functional_targets.py:66",
+      "scripts/paper_a/gradient_matching/gm02a_test_functional_targets.py:93",
+      "scripts/paper_a/gradient_matching/gm03a_delta_gradient_preflight.py:303"
+    ],
+    "static_evidence_status": "STATIC_CANDIDATE_EVIDENCE_FOUND",
+    "membership_selected": false,
+    "is_new_scalar_parameter": false,
+    "semantic_review_required": true
+  },
+  "support_spec_audit": {
+    "contains_W_ATK": true,
+    "contains_T_ATK": false,
+    "contains_alpha_T": true,
+    "support_spec_keys": [
+      "budget",
+      "dataset",
+      "delta_parameterization",
+      "dimensions",
+      "experiment",
+      "label_policy",
+      "normalization",
+      "overlap_policy",
+      "seed_variable_support",
+      "status",
+      "temporal_window_support"
+    ],
+    "interpretation": "Presence of W_ATK is evidence of implementation notation only; it does not by itself prove semantic equivalence to T_ATK."
+  },
+  "target_set_K": {
+    "symbol": "K",
+    "defined_in_plan": true,
+    "membership_selected": false,
+    "is_new_scalar_parameter": false,
+    "relationship_to_seed_set_S": "NOT_EXPLICITLY_RESOLVED_IN_PLAN"
+  },
+  "user_approval": false,
+  "freeze_ready": false,
+  "optimizer_authorized": false
+}

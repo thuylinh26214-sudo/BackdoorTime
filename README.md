@@ -3,6 +3,9 @@
 </p>
 <h1 align="center">BACKTIME: Backdoor Attacks on Multivariate Time Series Forecasting</h1>
 <h3 align="center">🎉 NeurIPS 2024 Spotlight 🎉</h3>
+
+[Paper A research workspace](paper_a/README.md)
+
 <p align="center">
   <a href="https://arxiv.org/abs/2410.02195"><strong>📄 Paper</strong></a> |
   <a href="https://www.jiqizhixin.com/articles/2024-11-15-4"><strong>📖 机器之心</strong></a> |

@@ -1,0 +1,115 @@
+{
+  "experiment": "GM03B13B",
+  "status": "PASS_SYNTHETIC_FREEZE_GUARDS_VALIDATED",
+  "scope": "Read-only policy gate and synthetic runtime validation; not a test against production FEDformer/attacker checkpoints.",
+  "input_policy": "GM03B13A",
+  "tests": [
+    {
+      "test_id": "TP01_TP02",
+      "name": "victim_parameters_and_buffers_unchanged",
+      "status": "PASS",
+      "details": {
+        "label": "toy_victim",
+        "unchanged": true,
+        "state_entries": 3,
+        "changed_entries": []
+      }
+    },
+    {
+      "test_id": "TP03",
+      "name": "poison_optimizer_excludes_victim_parameters",
+      "status": "PASS",
+      "details": {
+        "label": "toy_victim",
+        "optimizer_parameter_count": 1,
+        "module_parameter_count": 2,
+        "overlap_count": 0,
+        "pass": true
+      }
+    },
+    {
+      "test_id": "TP04",
+      "name": "attacker_checkpoint_state_unchanged",
+      "status": "PASS",
+      "details": {
+        "label": "toy_attacker",
+        "unchanged": true,
+        "state_entries": 2,
+        "changed_entries": []
+      }
+    },
+    {
+      "test_id": "TP05",
+      "name": "poison_parameters_disjoint_from_models",
+      "status": "PASS",
+      "details": {
+        "poison_parameter_count": 1,
+        "protected_modules": [
+          "attacker",
+          "victim"
+        ],
+        "overlaps": {},
+        "pass": true
+      }
+    },
+    {
+      "test_id": "TP06",
+      "name": "clean_future_label_unchanged",
+      "status": "PASS",
+      "details": {
+        "label": "synthetic_clean_future_label",
+        "exactly_equal": true,
+        "pass": true
+      }
+    },
+    {
+      "test_id": "TP-GRAD",
+      "name": "input_gradient_flows_through_frozen_victim",
+      "status": "PASS",
+      "details": {
+        "victim_parameters_require_grad": false,
+        "delta_requires_grad": true,
+        "delta_gradient_finite": true,
+        "delta_gradient_norm": 0.8427991271018982,
+        "attacker_optimizer_exclusion": {
+          "label": "toy_attacker",
+          "optimizer_parameter_count": 1,
+          "module_parameter_count": 2,
+          "overlap_count": 0,
+          "pass": true
+        }
+      }
+    }
+  ],
+  "checks": {
+    "policy_loaded": true,
+    "optimizer_authorization_still_false": true,
+    "freeze_ready_still_false": true,
+    "D04_D06_remain_pending": true,
+    "frozen_victim_parameter_guard": true,
+    "frozen_victim_buffer_guard": true,
+    "frozen_attacker_guard": true,
+    "optimizer_ownership_guard": true,
+    "poison_parameter_separation_guard": true,
+    "clean_label_invariance_guard": true,
+    "input_gradient_through_frozen_model": true,
+    "production_model_or_checkpoint_loaded": false,
+    "training_executed": false,
+    "optimizer_step_executed": false,
+    "checkpoint_modified": false,
+    "source_data_modified": false,
+    "prior_experiments_modified": false
+  },
+  "authorization": {
+    "optimizer_authorized": false,
+    "freeze_ready": false,
+    "production_training_authorized": false
+  },
+  "limitations": [
+    "Synthetic tests validate guard logic, not production model integration.",
+    "Production enforcement must wrap the actual GM execution entry point.",
+    "Checkpoint hashes must be captured immediately before and after each real GM run.",
+    "This stage does not authorize delta optimization or attacker retraining."
+  ],
+  "created_at_utc": "2026-12-09T09:03:10.227801+00:00"
+}

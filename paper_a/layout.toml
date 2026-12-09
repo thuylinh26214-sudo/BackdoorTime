@@ -1,0 +1,57 @@
+backtime_reference_commit = "ae79408"
+compatibility_modules = [
+  "compare_v2_independent_raw_unit",
+  "paper_a.analysis.analyze_v2_magnitude_direction_ablation",
+  "paper_a.baselines.train_clean_baseline",
+  "paper_a.checks.verify_layout",
+  "paper_a.checks.verify_clean_run",
+  "paper_a.checks.verify_gradient_archive",
+  "paper_a.checks.test_clean_label",
+  "paper_a.provenance",
+]
+
+# Each code path belongs to one role. Patterns are relative to the repository root.
+[code]
+backtime_reference = [
+  "run.py", "trainer.py", "attack.py", "trigger.py",
+  "configs/train_config.yaml", "requirements.txt",
+]
+shared = [
+  "dataset.py", "timefeatures.py", "forecast_models/**/*.py",
+  "configs/default_config.yaml",
+]
+paper_a_maintained = [
+  "paper_a/core/*.py", "paper_a/configs/*.yaml",
+  "paper_a/evaluation/*.py", "paper_a/gradient_geometry/*.py",
+  "scripts/paper_a/baselines/*.py", "scripts/paper_a/evaluation/*.py",
+  "scripts/paper_a/gradient_geometry/*.py", "scripts/maintenance/*.py", "tests/*.py",
+]
+paper_a_experimental = [
+  "scripts/paper_a/gradient_geometry/*/*.py", "scripts/paper_a/diagnostics/*/*.py",
+]
+compatibility = [
+  "compare_v2_independent_raw_unit.py",
+  "paper_a/provenance.py", "paper_a/baselines/*.py", "paper_a/checks/*.py",
+  "paper_a/protocols/*.yaml", "paper_a/analysis/*.py", "paper_a/clean_gradients/*.py",
+]
+historical_experiment = [
+  "compare_functional_operators.py",
+  "compare_functional_operators_abc.py",
+  "diagnose_functional_gradients.py",
+  "diagnose_functional_gradients_multibatch.py",
+  "diagnose_functional_target_quality.py",
+  "diagnose_unit_residual_test2.py",
+  "project_functional_c_gradients.py",
+  "test_operator_c_quality.py",
+  "test_sparse_inject_clean_label.py",
+  "validate_functional_c_projection.py",
+  "validate_functional_c_projection_v2.py",
+  "validate_functional_c_projection_v2_test2_raw.py",
+  "validate_functional_c_projection_v2_test2_unit.py",
+  "validate_functional_c_projection_v2_unit.py",
+]
+
+archived_backup = ["scripts/archive/*.py"]
+
+[archive]
+manifest = "paper_a/archive_manifest.tsv"

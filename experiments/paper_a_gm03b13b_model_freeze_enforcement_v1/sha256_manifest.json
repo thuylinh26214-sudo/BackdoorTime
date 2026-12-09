@@ -1,0 +1,10 @@
+{
+  "experiment": "GM03B13B",
+  "files": {
+    "training_policy.json": "f8c96b09e1e0eb114060da8710dd329376a65c2c9d98700898f87f522e31c265",
+    "gm03b13a_report.json": "efe7c7d52626ca04bc4318bf11ef078ab3d3fe53db18e824dbca9260b14a3aa1",
+    "decision_register_v2.json": "a55776642cb0207a7ff4445ecb3e6c96a8f264f34a7d27219af5a6583424de67",
+    "freeze_enforcement_report.json": "eb7f4c18c73d878fdfe14d1152aa8972040bc5c87ea54abf7b53e11bdc8bcecd",
+    "freeze_test_matrix.csv": "0629d3c49f539dd84fd86599207fc111517c9560780b1c18dd9afef46245bbc7"
+  }
+}

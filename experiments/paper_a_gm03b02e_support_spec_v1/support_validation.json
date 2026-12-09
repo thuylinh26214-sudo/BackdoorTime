@@ -1,0 +1,144 @@
+{
+  "experiment": "GM03B02E",
+  "status": "PASS",
+  "window_checks": [
+    {
+      "window_index": 0,
+      "input_start": 0,
+      "input_end_exclusive": 12,
+      "target_start": 12,
+      "target_end_exclusive": 24,
+      "input_shape": [
+        358,
+        1,
+        12
+      ],
+      "target_shape": [
+        358,
+        12
+      ],
+      "input_normalization_correct": true,
+      "training_target_clean": true,
+      "clean_target_unchanged": true
+    },
+    {
+      "window_index": 4708,
+      "input_start": 4708,
+      "input_end_exclusive": 4720,
+      "target_start": 4720,
+      "target_end_exclusive": 4732,
+      "input_shape": [
+        358,
+        1,
+        12
+      ],
+      "target_shape": [
+        358,
+        12
+      ],
+      "input_normalization_correct": true,
+      "training_target_clean": true,
+      "clean_target_unchanged": true
+    },
+    {
+      "window_index": 7850,
+      "input_start": 7850,
+      "input_end_exclusive": 7862,
+      "target_start": 7862,
+      "target_end_exclusive": 7874,
+      "input_shape": [
+        358,
+        1,
+        12
+      ],
+      "target_shape": [
+        358,
+        12
+      ],
+      "input_normalization_correct": true,
+      "training_target_clean": true,
+      "clean_target_unchanged": true
+    },
+    {
+      "window_index": 15700,
+      "input_start": 15700,
+      "input_end_exclusive": 15712,
+      "target_start": 15712,
+      "target_end_exclusive": 15724,
+      "input_shape": [
+        358,
+        1,
+        12
+      ],
+      "target_shape": [
+        358,
+        12
+      ],
+      "input_normalization_correct": true,
+      "training_target_clean": true,
+      "clean_target_unchanged": true
+    }
+  ],
+  "overlap_checks": [
+    {
+      "window_a": 0,
+      "window_b": 1,
+      "overlap_timestamps": 11,
+      "identical_clean_overlap": true
+    },
+    {
+      "window_a": 100,
+      "window_b": 101,
+      "overlap_timestamps": 11,
+      "identical_clean_overlap": true
+    },
+    {
+      "window_a": 4708,
+      "window_b": 4709,
+      "overlap_timestamps": 11,
+      "identical_clean_overlap": true
+    },
+    {
+      "window_a": 15699,
+      "window_b": 15700,
+      "overlap_timestamps": 11,
+      "identical_clean_overlap": true
+    }
+  ],
+  "mask_validation": {
+    "fixture_only": true,
+    "fixture_window_ids": [
+      0,
+      7850,
+      15700
+    ],
+    "fixture_selected_windows": 2,
+    "fixture_selected_sensors": 2,
+    "fixture_shape": [
+      3,
+      358,
+      1,
+      12
+    ],
+    "support_shape": [
+      3,
+      358,
+      1,
+      12
+    ],
+    "expected_nonzero_count": 48,
+    "actual_nonzero_count": 48,
+    "outside_support_zero": true,
+    "mask_broadcasting_correct": true,
+    "unit_sentinel_is_budget": false
+  },
+  "dataset_integrity": {
+    "raw_training_sha256": "3af3126896ede6fa047281923d9c22779ae3c58356ad77484ea64bc50b2adad3",
+    "dataset_digest_before": "b1df4ce3b12cebb4b58e04abf012e06692d7bc81358829e9cc6dac7233bad265",
+    "dataset_digest_after": "b1df4ce3b12cebb4b58e04abf012e06692d7bc81358829e9cc6dac7233bad265",
+    "poisoned_digest_before": "b1df4ce3b12cebb4b58e04abf012e06692d7bc81358829e9cc6dac7233bad265",
+    "poisoned_digest_after": "b1df4ce3b12cebb4b58e04abf012e06692d7bc81358829e9cc6dac7233bad265",
+    "dataset_unchanged": true,
+    "poisoned_data_unchanged": true
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "experiment": "GM03B13A",
+  "invariants": [
+    {
+      "id": "TP01",
+      "name": "victim_parameter_freeze_during_gm",
+      "assertion": "Every victim parameter tensor is bitwise unchanged across GM.",
+      "verification": "SHA256 or exact tensor comparison of state_dict parameters."
+    },
+    {
+      "id": "TP02",
+      "name": "victim_buffer_freeze_during_gm",
+      "assertion": "Every victim buffer is bitwise unchanged across GM.",
+      "verification": "Exact comparison of state_dict buffers before/after."
+    },
+    {
+      "id": "TP03",
+      "name": "no_victim_optimizer_step_during_gm",
+      "assertion": "No victim optimizer step occurs during GM.",
+      "verification": "Optimizer ownership audit and step counter."
+    },
+    {
+      "id": "TP04",
+      "name": "attacker_checkpoint_frozen_by_default",
+      "assertion": "Attacker checkpoint weights remain unchanged during trigger inference and GM unless a separately approved training experiment says otherwise.",
+      "verification": "Checkpoint hash and state_dict comparison."
+    },
+    {
+      "id": "TP05",
+      "name": "poison_variables_are_separate",
+      "assertion": "Delta/trigger optimization variables are not conflated with victim or attacker checkpoint parameters.",
+      "verification": "Explicit parameter-group and optimizer ownership manifest."
+    },
+    {
+      "id": "TP06",
+      "name": "clean_label_invariance",
+      "assertion": "Clean-label branch preserves every future training label.",
+      "verification": "Exact tensor comparison and label fingerprint."
+    },
+    {
+      "id": "TP07",
+      "name": "checkpoint_non_overwrite",
+      "assertion": "Clean initialization checkpoints are never overwritten by poisoned or defended checkpoints.",
+      "verification": "Distinct paths and SHA256 manifest."
+    },
+    {
+      "id": "TP08",
+      "name": "evaluation_is_frozen",
+      "assertion": "No model parameter or buffer changes during evaluation.",
+      "verification": "Before/after state_dict comparison."
+    },
+    {
+      "id": "TP09",
+      "name": "defense_updates_are_conditional",
+      "assertion": "Fine-tuning is performed only if the selected defense algorithm requires it and the experiment protocol allows it.",
+      "verification": "Defense configuration and training log."
+    },
+    {
+      "id": "TP10",
+      "name": "pending_decisions_not_promoted",
+      "assertion": "D04-D06 and pending additional parameters remain unresolved.",
+      "verification": "Decision-register reconciliation."
+    },
+    {
+      "id": "TP11",
+      "name": "three_seed_minimum",
+      "assertion": "Final reported experiments include at least three random seeds.",
+      "verification": "Experiment registry seed coverage."
+    },
+    {
+      "id": "TP12",
+      "name": "graph_validity_before_gnn",
+      "assertion": "A graph model is run only with a validated graph definition for that dataset.",
+      "verification": "Graph artifact provenance and structural validation."
+    }
+  ],
+  "execution_status": "SPECIFIED_NOT_EXECUTED"
+}

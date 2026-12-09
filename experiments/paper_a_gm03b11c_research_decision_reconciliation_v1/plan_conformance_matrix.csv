@@ -1,0 +1,7 @@
+decision_id,field,plan_status,plan_reference,plan_requirement,approved_value,user_decision_required
+D01,nonnegative_domain_constraint,NOT_EXPLICITLY_SPECIFIED,Section 2 and Equation (1),Raw perturbation is L-infinity bounded. The Plan does not explicitly impose a nonnegative-domain constraint.,,True
+D02,perturbation_support,STRUCTURE_SPECIFIED_SELECTION_PENDING,"Section 2, Equation (1), GM-03B-02E support_spec.json","Seed variables S and attacked temporal windows T_ATK, subject to alpha_S and alpha_T.",,True
+D03,distortion_acceptance_criterion,NOT_SPECIFIED,"Section 3.1, Equation (1)",The Plan specifies an L-infinity perturbation bound but no separate input-distortion acceptance criterion.,,True
+D04,budget_selection_rule,PROCEDURE_PARTIALLY_SPECIFIED,GM-03B-02C budget_selection_protocol.md,"Evaluate empirical candidate scales and optimization performance, record rationale, and obtain explicit approval. No numerical acceptance threshold is specified.",,True
+D05,alpha_S,SYMBOLIC_BOUND_ONLY,Section 2 and Equation (1),|S| / N <= alpha_S,,True
+D06,alpha_T,SYMBOLIC_BOUND_ONLY,Section 2 and Equation (1),|T_ATK| / T <= alpha_T,,True

@@ -1,0 +1,28 @@
+{
+  "experiment": "GM03B13B_PRODUCTION_PATCH",
+  "target": "scripts/paper_a/gradient_matching/gm03b10_trigger_aware_equation2.py",
+  "original_sha256": "93c660de2e9826d3a3ad6dd274ffe78e067f7564696a6a8debad7928d6659b27",
+  "backup": "RESEARCH_TRACKER/snapshots/gm03b10_pre_gm03b13b_integrity_patch_20261209.py",
+  "backup_sha256": "93c660de2e9826d3a3ad6dd274ffe78e067f7564696a6a8debad7928d6659b27",
+  "patched_sha256": "be4f90885bea12b11824ea21b11550d4e599307c83a55367e521c0de02f2ce4d",
+  "checks": {
+    "source_provenance_matched": true,
+    "all_patch_anchors_unique": true,
+    "patched_source_compiles": true,
+    "backup_matches_original": true
+  },
+  "patch_scope": [
+    "add nested_digest helper",
+    "snapshot attacker optimizer state",
+    "snapshot attacker scheduler state",
+    "compare checkpoint SHA256 before/after",
+    "record integrity results in GM03B10 report"
+  ],
+  "execution": {
+    "gm03b10_executed": false,
+    "model_loaded": false,
+    "training_executed": false,
+    "optimizer_step_executed": false,
+    "checkpoint_modified": false
+  }
+}

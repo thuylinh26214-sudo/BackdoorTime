@@ -1,0 +1,39 @@
+{
+  "experiment": "GM03B02B",
+  "status": "PASS",
+  "dataset": "PEMS03",
+  "model_scope": "FEDformer",
+  "training_timestamps": 15724,
+  "num_sensors": 358,
+  "training_mean_raw": 181.38544768059074,
+  "training_std_raw": 144.40621769174342,
+  "independent_checks": {
+    "mean_matches_reference": true,
+    "std_matches_reference": true,
+    "mad_matches_reference": true,
+    "std_matches_sensor_reference": true,
+    "median_difference_matches": true,
+    "p90_difference_matches": true
+  },
+  "gm03b02a_consistency": true,
+  "reference_families": [
+    "sensor_temporal_difference_mad",
+    "absolute_temporal_differences",
+    "sensor_temporal_std"
+  ],
+  "reference_scale_count": 30,
+  "normalization": "reference_normalized = reference_raw / training_std",
+  "lower_bound_audit": "Worst-case symmetric raw-space envelope x - reference",
+  "budget_selected": false,
+  "delta_budget_raw": null,
+  "delta_budget_normalized": null,
+  "seed_set_selected": false,
+  "alpha_S_selected": false,
+  "alpha_T_selected": false,
+  "optimizer_created": false,
+  "optimizer_executed": false,
+  "victim_training": false,
+  "checkpoint_modified": false,
+  "source_data_modified": false,
+  "scope": "Read-only budget calibration evidence. Empirical scales are descriptive references, not selected perturbation budgets. No epsilon or Delta_delta is inferred."
+}

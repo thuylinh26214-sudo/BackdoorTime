@@ -1,3 +1,52 @@
 
 .idea/deployment.xml
 .idea/deployment.xml
+
+# Python virtual environments
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Python virtual environments
+.venv*/
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# IDE and temporary files
+.idea/
+*.swp
+
+# Test and notebook caches
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Python virtual environments
+.venv*/
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# IDE and temporary files
+.idea/
+*.swp
+
+# Test and notebook caches
+.pytest_cache/
+.ipynb_checkpoints/
+*.swo
+*~
+
+# Generated Paper A runs
+/runs/
+# Paper A large generated artifacts
+*.pth
+*.ckpt
+*.dat
+runs/

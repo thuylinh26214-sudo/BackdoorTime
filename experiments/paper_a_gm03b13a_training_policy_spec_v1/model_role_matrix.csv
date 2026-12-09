@@ -1,0 +1,6 @@
+model,research_role,clean_training,gradient_matching,poisoned_victim_training,evaluation,graph_dependency
+FEDformer,Transformer continuity baseline; candidate frozen Gradient Matching surrogate; victim when an experiment explicitly evaluates the Transformer,TRAIN_IF_REQUIRED_BY_PLAN,FROZEN,TRAIN_IF_FEDFORMER_IS_THE_VICTIM,FROZEN,
+STGCN,primary GNN victim,TRAIN_IF_REQUIRED_BY_PLAN,FROZEN,TRAIN_IF_SELECTED_VICTIM,FROZEN,Requires a validated dataset-specific graph.
+GraphWaveNet,primary GNN victim,TRAIN_IF_REQUIRED_BY_PLAN,FROZEN,TRAIN_IF_SELECTED_VICTIM,FROZEN,Requires a validated dataset-specific graph.
+AGCRN,primary GNN victim,TRAIN_IF_REQUIRED_BY_PLAN,FROZEN,TRAIN_IF_SELECTED_VICTIM,FROZEN,Requires a validated dataset-specific graph.
+Attacker,"trigger generation according to the existing attacker protocol; separate attacker model, not a victim forecasting architecture",,,,FROZEN_INFERENCE,

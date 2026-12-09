@@ -1,0 +1,35 @@
+{
+  "experiment": "GM03B02E",
+  "status": "PASS",
+  "dataset": "PEMS03",
+  "training_windows": 15701,
+  "input_length": 12,
+  "future_length": 12,
+  "sensors": 358,
+  "normalization_std": 144.40621769174342,
+  "checks": {
+    "dataset_dimensions": true,
+    "window_count": true,
+    "window_indexing": true,
+    "input_normalization": true,
+    "clean_target_invariance": true,
+    "overlap_consistency": true,
+    "support_mask_broadcasting": true,
+    "outside_support_zero": true,
+    "dataset_unchanged": true,
+    "poisoned_data_unchanged": true
+  },
+  "research_decisions": {
+    "alpha_S_selected": false,
+    "alpha_T_selected": false,
+    "delta_budget_selected": false,
+    "delta_budget_raw": null,
+    "delta_budget_normalized": null
+  },
+  "optimizer_created": false,
+  "optimizer_executed": false,
+  "victim_training": false,
+  "checkpoint_modified": false,
+  "source_data_modified": false,
+  "next_required_stage": "GM03B03_WINDOW_LEVEL_DELTA_IMPLEMENTATION"
+}

@@ -1,0 +1,31 @@
+{
+  "experiment": "GM01",
+  "dataset": "PEMS03",
+  "model": "FEDformer",
+  "seed": 2026,
+  "checkpoint_epoch": 65,
+  "checkpoint_sha256": "b4f4085e1baf3f271a657b7333b0afd5683d5a8feb3127fcdc4e005626c6481c",
+  "parameter_count": 13906278,
+  "sample_index": 4708,
+  "input_shape": [
+    1,
+    12,
+    358
+  ],
+  "target_shape": [
+    1,
+    12,
+    358
+  ],
+  "clean_loss": 14.379329681396484,
+  "full_gradient_norm": 44.157767905796916,
+  "input_gradient_norm": 4.003384113311768,
+  "active_parameter_tensors": 39,
+  "unused_parameter_tensors": 15,
+  "probe_parameter": "decoder.projection.bias",
+  "gradient_cosine": 0.9993995428085327,
+  "outer_gradient_norm": 0.1531023234128952,
+  "second_order_status": "PASS",
+  "model_unchanged": true,
+  "scope": "Full first-order gradient; single-parameter-tensor second-order smoke test"
+}

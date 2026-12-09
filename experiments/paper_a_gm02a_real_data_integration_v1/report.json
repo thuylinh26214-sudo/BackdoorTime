@@ -1,0 +1,49 @@
+{
+  "experiment": "GM02A_INT",
+  "status": "BLOCKED_SMOOTH_L1_GRADIENT_SENSITIVITY",
+  "dataset": "PEMS03",
+  "model": "FEDformer",
+  "checkpoint_epoch": 65,
+  "checkpoint_sha256": "b4f4085e1baf3f271a657b7333b0afd5683d5a8feb3127fcdc4e005626c6481c",
+  "sample_index": 4708,
+  "parameter_count": 13906278,
+  "input_shape": [
+    1,
+    12,
+    358
+  ],
+  "target_shape": [
+    1,
+    12,
+    358
+  ],
+  "operator": "ScaleTargetOperator",
+  "target_indices": [
+    0,
+    17,
+    100,
+    357
+  ],
+  "target_indices_are_provisional": true,
+  "initial_scale": 1.3,
+  "clean_loss": 14.379329681396484,
+  "attack_loss": 14.937474250793457,
+  "smooth_l1_beta": 1.0,
+  "clean_inside_beta_fraction": 0.0,
+  "attack_inside_beta_fraction": 0.0,
+  "poison_active_tensors": 40,
+  "attack_active_tensors": 40,
+  "poison_gradient_norm": 44.15776824951172,
+  "attack_gradient_norm": 46.03034210205078,
+  "full_gradient_cosine": 0.9816135168075562,
+  "direct_psi_gradient_norm": 3.2999300956726074,
+  "mixed_gradient_psi_norm": 0.0,
+  "mixed_gradient_finite": true,
+  "mixed_gradient_nonzero": false,
+  "model_unchanged": true,
+  "optimizer_step": false,
+  "victim_training": false,
+  "zero_delta_placeholder": true,
+  "zero_trigger_placeholder": true,
+  "scope": "Real-data functional-target integration diagnostic; not full Equation (2) optimization"
+}

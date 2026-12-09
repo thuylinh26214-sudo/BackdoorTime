@@ -1,0 +1,15 @@
+{
+  "experiment": "GM03B10_V2_OUTPUT_SWITCH",
+  "source": "scripts/paper_a/gradient_matching/gm03b10_trigger_aware_equation2.py",
+  "original_sha256": "be4f90885bea12b11824ea21b11550d4e599307c83a55367e521c0de02f2ce4d",
+  "backup": "RESEARCH_TRACKER/snapshots/gm03b10_pre_v2_output_switch_20261209.py",
+  "backup_sha256": "be4f90885bea12b11824ea21b11550d4e599307c83a55367e521c0de02f2ce4d",
+  "updated_sha256": "515cc9ac6bf3011f34098ca762e1dcd860b6becdb7341e689b2769531bb7f2ac",
+  "old_output_preserved": true,
+  "new_output_previously_absent": true,
+  "new_output": "experiments/paper_a_gm03b10_trigger_aware_equation2_v2",
+  "only_change": "OUTPUT directory v1 -> v2",
+  "experiment_executed": false,
+  "training_executed": false,
+  "optimizer_step_executed": false
+}

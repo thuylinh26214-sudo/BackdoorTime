@@ -1,0 +1,32 @@
+{
+  "experiment": "GM03B10",
+  "input_checkpoint_sha256": {
+    "attacker": "165c4c3eca9775e6a91c42dc50f4cc92a7d7ae802c977af8f2d5072ca55e1df8",
+    "fedformer": "b4f4085e1baf3f271a657b7333b0afd5683d5a8feb3127fcdc4e005626c6481c"
+  },
+  "output_sha256": {
+    "atk_vars.npy": "7bc2dda65a8dedb92ef07ca27f612dc27f6035b3355a311ce15b25adeab27a81",
+    "delta_gradient_sparse.npy": "aba6032b6665015b15148b8145939120a5ef4c8aace5a4a92482ca4ba918f1ab",
+    "finite_difference_audit.csv": "9f72a2df035476ffa761e3990708d7be5e03ea50f3efda9317000a02a5250fcc",
+    "parameter_manifest.csv": "9621e0f4ab494449855059163085f99df59210eccd7e4ba1d6371634162df774",
+    "report.json": "ebbe69c347570899ce5b1f92553b6a909c21f840bdea0e5f06376a8083789271",
+    "run_status.txt": "c26de83abdc9496cd1301470918ec39ecca1cf389ef0ae1c6504da1800d1c431",
+    "target_clean_raw.npy": "5563044a16bafd991db1d81c335082b32d2e751af3db17b608f24e9fe6647bff",
+    "target_functional_raw.npy": "367b68dc2c6b8f70cc623ef6e11673df9309276196c2a45f836bbfc06910c618",
+    "trigger_context_raw.npy": "e8b34ac9d4bdc34e6bec21ae5985158a3ec3fe55a238e3baeb59d9714f409066",
+    "trigger_normalized.npy": "2fedb5ba3d37755d8f566a711a00308543cdb6a0bb2f0e43674451d8913499ae",
+    "trigger_raw_units.npy": "7062d1080b43603588ba1d7da026650f5fe1550b09e39b70ab93f21de70cae7e",
+    "window_ids.npy": "acf41681c190a56d389a16be23ce94a12ecd9b2896e8781bf4eb557dab7dd827",
+    "x_attack_normalized.npy": "64c17ca555b4d1ed436850c31d62fea0d85365d3797675f812af7e760b420c54",
+    "x_clean_normalized.npy": "71721d97451c03f19aa8614508d1cdc24d598caf9e6de673a7b33cc44478072b"
+  },
+  "source_sha256": {
+    "attack.py": "35d084c632b00275037cc72376d032cb1ed4db66c064b35bc18a59ead8366a4c",
+    "dataset.py": "1771079067ff6fbbc224d87c215bb94d5fbfaf4248eab47c509327a5c5a30037",
+    "run.py": "b372651fd61cf980b14b5f359a13b614c051728014747c142544486ac6994a76",
+    "scripts/paper_a/gradient_matching/gm02_functional_targets.py": "8d1c1c07b64c5c1c7c83c887a514f253a0168aea28e1cf52f4d87119d25f1e6d",
+    "scripts/paper_a/gradient_matching/gm03b01r_raw_delta_optimization.py": "73f93515568e89efe457f82e18e17dd5898df3c33f40acef05d5772369486882",
+    "scripts/paper_a/gradient_matching/gm03b10_trigger_aware_equation2.py": "515cc9ac6bf3011f34098ca762e1dcd860b6becdb7341e689b2769531bb7f2ac",
+    "trigger.py": "40e914682b81d50157037e233039e729baa6a0d2d749867d8733751d9ab6f0a2"
+  }
+}

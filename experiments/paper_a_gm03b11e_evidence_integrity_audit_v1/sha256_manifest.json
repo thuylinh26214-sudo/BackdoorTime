@@ -1,0 +1,14 @@
+{
+  "experiment": "GM03B11E",
+  "inputs": {
+    "implementation_gap_matrix.csv": "70d2976b9551cb04967050cb799316898eb28e338ab87d1c91bb86d766f726d2",
+    "report.json": "a05d62c7ca992df238812bbc3821287972ac442d1666b217641bb3c9472bb577",
+    "source_inventory.json": "a431a1d81d18bd171823d677fc4e201a74a3dca63d2acddbcf88f781f2ab21c6"
+  },
+  "outputs": {
+    "evidence_integrity_matrix.csv": "83fc8b40e6f8a83df54021f72790fbc0c6d557185e87894a03a037e9494b6b28",
+    "report.json": "5d564492adecd1824914be637a323853032066668ff6fe28596defac08445f40",
+    "requirement_integrity_summary.csv": "6c20423de633eab612b2cc0154ec7ede56f06b08ecbddc7036eeab68eedea2d1",
+    "run_status.txt": "57ee7ae09b4c169274240a3039c9c059b63811ff3796bda7315174cda3c9e110"
+  }
+}

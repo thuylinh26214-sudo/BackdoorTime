@@ -1,0 +1,211 @@
+{
+  "experiment": "GM03B11D",
+  "title": "Full Research Plan Semantic Reconciliation",
+  "status": "AUDIT_COMPLETE_WITH_GAPS",
+  "scope": "Read-only Plan-to-code and notation reconciliation; static evidence is not implementation certification.",
+  "research_plan": {
+    "title": "Paper A: Clean-Label, Functional, Spectrally-Certified Backdoors on Multivariate Forecasting",
+    "date": "November 16, 2026",
+    "sections_reviewed": [
+      "Section 2",
+      "Section 3.1",
+      "Section 3.2",
+      "Section 3.3",
+      "Section 3.4",
+      "Section 3.5",
+      "Section 3.6",
+      "Section 3.7",
+      "Section 4"
+    ],
+    "plan_source_sha256": null,
+    "plan_source_sha256_note": "The plan was supplied as a PDF in the conversation; this repository audit does not assume a local copy path."
+  },
+  "dataset_context": {
+    "dataset": "PEMS03",
+    "dimensions": {
+      "training_timestamps": 15724,
+      "sensors": 358,
+      "input_length": 12,
+      "future_length": 12,
+      "training_windows": 15701,
+      "channels": 1
+    },
+    "normalization": {
+      "mean_raw": 181.38544768059074,
+      "std_raw": 144.40621769174342,
+      "raw_to_normalized": "delta_norm = delta_raw / train_std",
+      "normalized_to_raw": "delta_raw = delta_norm * train_std"
+    },
+    "delta_shape": [
+      15701,
+      358,
+      1,
+      12
+    ]
+  },
+  "checks": {
+    "gm03b11c_report_loaded": true,
+    "decision_register_loaded": true,
+    "support_spec_loaded": true,
+    "decision_ids_match_D01_D06": true,
+    "all_six_decisions_remain_unresolved": true,
+    "additional_parameters_remain_unapproved": true,
+    "seed_support_selection_pending": true,
+    "temporal_support_selection_pending": true,
+    "delta_shape_matches_expected": true,
+    "temporal_denominator_matches_15701": true,
+    "user_approval_not_received": true,
+    "optimizer_not_authorized": true,
+    "target_set_K_audited_separately_from_D01_D06": true,
+    "no_automatic_S_equals_K_assumption": true,
+    "no_automatic_T_ATK_equals_W_ATK_assumption": true,
+    "static_evidence_not_misreported_as_completion": true
+  },
+  "plan_requirement_count": 17,
+  "static_candidate_evidence_count": 17,
+  "requirements_certified_complete": 0,
+  "unresolved_decision_count": 6,
+  "additional_pending_parameter_count": 8,
+  "notation_clarification_count": 3,
+  "notation_reconciliation": [
+    {
+      "symbol": "S",
+      "plan_definition": "Seed variables selected for input poisoning; |S|/N <= alpha_S (Section 2 / Eq. 1).",
+      "implementation_name": "seed support / sensor support",
+      "current_evidence": "GM-03B-11C records seed support as unselected.",
+      "reconciliation_status": "DEFINED_SELECTION_PENDING",
+      "required_action": "Select S only after support and alpha_S decisions are approved."
+    },
+    {
+      "symbol": "K",
+      "plan_definition": "Target set of downstream variables to control through t message-passing layers (Section 3.5).",
+      "implementation_name": "target variable set / target indices",
+      "current_evidence": "GM-03B-11C lists target_operator but does not establish a separately approved K set.",
+      "reconciliation_status": "TARGET_SET_MEMBERSHIP_NOT_ESTABLISHED",
+      "required_action": "Audit K as a target-set object; do not silently equate K with S or add it as a ninth scalar parameter."
+    },
+    {
+      "symbol": "S versus K",
+      "plan_definition": "Section 3.4 says trigger bases are assigned to target variables indexed by S; Section 3.5 separately names target set K.",
+      "implementation_name": "seed set versus downstream target set",
+      "current_evidence": "The Plan does not explicitly state whether these sets are identical, overlapping, or distinct.",
+      "reconciliation_status": "PLAN_NOTATION_AMBIGUITY_REQUIRES_EXPLICIT_RESOLUTION",
+      "required_action": "Resolve the Section 3.4/3.5 relationship before implementing orthogonal bases and graph influence."
+    },
+    {
+      "symbol": "T_ATK",
+      "plan_definition": "Attacked temporal subset / temporal poison rate symbol in Equation (1).",
+      "implementation_name": "W_ATK in GM-03B-02E support specification",
+      "current_evidence": "GM-03B-02E represents W_ATK as a subset of training-window indices.",
+      "reconciliation_status": "CANDIDATE_ALIAS_NOT_YET_FORMALLY_CONFIRMED",
+      "required_action": "Document T_ATK <-> W_ATK only after confirming both refer to the same attacked-window index domain."
+    },
+    {
+      "symbol": "T versus M_train",
+      "plan_definition": "Equation (1) writes |T_ATK|/T <= alpha_T; Section 2 describes a fraction of input windows.",
+      "implementation_name": "M_train = number of training windows = 15701",
+      "current_evidence": "GM-03B-11C records 15724 training timestamps and 15701 training windows; GM-03B-02E uses 15701 as temporal denominator.",
+      "reconciliation_status": "DENOMINATOR_CONVENTION_REQUIRES_EXPLICIT_RECONCILIATION",
+      "required_action": "State whether T in the rate denotes training timestamps or the count of eligible input windows; use one denominator consistently."
+    },
+    {
+      "symbol": "delta_raw / delta_norm",
+      "plan_definition": "Raw-space perturbation budget Delta_delta; normalized perturbation is delta_raw / train_std.",
+      "implementation_name": "delta shape [15701, 358, 1, 12] in GM-03B-11C support structure.",
+      "current_evidence": "train_std = 144.40621769174342; normalization identity is recorded in GM-03B-11C.",
+      "reconciliation_status": "PARAMETERIZATION_RECORDED_BUDGET_UNSELECTED",
+      "required_action": "Preserve raw-space independent-window parameterization; do not infer a budget from empirical references."
+    }
+  ],
+  "target_set_audit": {
+    "plan_symbol": "K",
+    "plan_role": "target set of downstream controllable variables (Section 3.5)",
+    "candidate_source_locations": [
+      "scripts/paper_a/gradient_matching/gm02_functional_targets.py:19",
+      "scripts/paper_a/gradient_matching/gm02_functional_targets.py:30",
+      "scripts/paper_a/gradient_matching/gm02_functional_targets.py:33",
+      "scripts/paper_a/gradient_matching/gm02_functional_targets.py:44",
+      "scripts/paper_a/gradient_matching/gm02_functional_targets.py:55",
+      "scripts/paper_a/gradient_matching/gm02_functional_targets.py:79",
+      "scripts/paper_a/gradient_matching/gm02a_real_data_integration.py:227",
+      "scripts/paper_a/gradient_matching/gm02a_real_data_integration.py:238",
+      "scripts/paper_a/gradient_matching/gm02a_real_data_integration.py:455",
+      "scripts/paper_a/gradient_matching/gm02a_real_data_integration.py:456",
+      "scripts/paper_a/gradient_matching/gm02a_sensitivity_diagnostic.py:227",
+      "scripts/paper_a/gradient_matching/gm02a_sensitivity_diagnostic.py:238",
+      "scripts/paper_a/gradient_matching/gm02a_sensitivity_diagnostic.py:513",
+      "scripts/paper_a/gradient_matching/gm02a_sensitivity_diagnostic.py:514",
+      "scripts/paper_a/gradient_matching/gm02a_test_functional_targets.py:43",
+      "scripts/paper_a/gradient_matching/gm02a_test_functional_targets.py:62",
+      "scripts/paper_a/gradient_matching/gm02a_test_functional_targets.py:65",
+      "scripts/paper_a/gradient_matching/gm02a_test_functional_targets.py:66",
+      "scripts/paper_a/gradient_matching/gm02a_test_functional_targets.py:93",
+      "scripts/paper_a/gradient_matching/gm03a_delta_gradient_preflight.py:303"
+    ],
+    "static_evidence_status": "STATIC_CANDIDATE_EVIDENCE_FOUND",
+    "membership_selected": false,
+    "is_new_scalar_parameter": false,
+    "semantic_review_required": true
+  },
+  "support_spec_audit": {
+    "contains_W_ATK": true,
+    "contains_T_ATK": false,
+    "contains_alpha_T": true,
+    "support_spec_keys": [
+      "budget",
+      "dataset",
+      "delta_parameterization",
+      "dimensions",
+      "experiment",
+      "label_policy",
+      "normalization",
+      "overlap_policy",
+      "seed_variable_support",
+      "status",
+      "temporal_window_support"
+    ],
+    "interpretation": "Presence of W_ATK is evidence of implementation notation only; it does not by itself prove semantic equivalence to T_ATK."
+  },
+  "input_presence": {
+    "gm03b11c_report": true,
+    "decision_register": true,
+    "support_spec": true,
+    "gm03b02c_report": true,
+    "gm03b02c_protocol": true,
+    "gm03b10_report": true,
+    "gm03b11b_report": true,
+    "gm03b11c_script": true
+  },
+  "input_sha256": {
+    "gm03b11c_report": "920c1582f41e15052845d5a2820971733652a3a2e0b6858f68b0d369156cb32c",
+    "decision_register": "a87f0b7580868c09e601bc16852eeb4d6097829a73212c033f0a29465a5cd860",
+    "support_spec": "a90f60effaa1b3a57d9cd43d1fbeb0092e22e4cf580f7438369aaba88d193e80",
+    "gm03b02c_report": "24ec5708821af9715be02976935d1d1db35fb90fd7c0a4b8dc7443c2f1f24212",
+    "gm03b02c_protocol": "8fca54868be31c63738f4023f9e8f04c84689ee2dfdfb9ff9c14be5b9ea08168",
+    "gm03b10_report": "0b77c5764b59b9797928752849ebb733732f31f22a5dd575adea9137e2b4d285",
+    "gm03b11b_report": "9c0420a70e214eebd19f970f67938a06ff126ee748bb17416f62a3842900a1b8",
+    "gm03b11c_script": "21f7f64d9dd98c9efc7158115843270bb5f507ee27153c4f07533e681ceb2b07"
+  },
+  "source_file_count": 126,
+  "source_inventory_sha256": "3adba5ad4e108698d3f079330722babbc7880ffedec1d45b090594d7c4e8f5d1",
+  "prerequisites": {
+    "GM03B02C": "PASS",
+    "GM03B02E": "SUPPORT_SPEC_LOADED",
+    "GM03B10": "PASS",
+    "GM03B11B": "BLOCKED_PENDING_DECISIONS_AND_IMPLEMENTATION",
+    "GM03B11C": "PENDING_USER_DECISIONS"
+  },
+  "authorization": {
+    "user_approval": false,
+    "freeze_ready": false,
+    "optimizer_created": false,
+    "optimizer_executed": false,
+    "victim_training": false,
+    "checkpoint_modified": false,
+    "source_data_modified": false,
+    "previous_experiments_modified": false,
+    "optimization_authorized": false
+  },
+  "next_stage": "Resolve notation clarifications and user decisions; then run a separate freeze audit. Do not start optimization from this report.",
+  "created_at_utc": "2026-12-09T07:16:50.668718+00:00"
+}

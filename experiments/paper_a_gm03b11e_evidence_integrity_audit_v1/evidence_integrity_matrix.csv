@@ -1,0 +1,174 @@
+requirement_id,path,line,source_exists,line_reference_valid,source_role,self_match,in_prior_source_inventory,eligible_for_implementation_semantic_review,source_line_excerpt,semantic_correctness,runtime_correctness
+TM-CLEAN-LABEL,analyze_raw_unit_observation_bootstrap_v1.py,118,True,True,DIAGNOSTIC_OR_ANALYSIS,False,True,False,"def eigensystem(K, label):",NOT_ASSESSED,NOT_ASSESSED
+TM-CLEAN-LABEL,analyze_raw_unit_observation_bootstrap_v1.py,136,True,True,DIAGNOSTIC_OR_ANALYSIS,False,True,False,"f""{label}: insufficient numerical rank""",NOT_ASSESSED,NOT_ASSESSED
+TM-CLEAN-LABEL,analyze_raw_unit_observation_bootstrap_v1.py,142,True,True,DIAGNOSTIC_OR_ANALYSIS,False,True,False,"def build_full_basis(K, label):",NOT_ASSESSED,NOT_ASSESSED
+TM-CLEAN-LABEL,analyze_raw_unit_observation_bootstrap_v1.py,144,True,True,DIAGNOSTIC_OR_ANALYSIS,False,True,False,"values, vectors = eigensystem(K, label)",NOT_ASSESSED,NOT_ASSESSED
+TM-CLEAN-LABEL,analyze_raw_unit_observation_bootstrap_v1.py,159,True,True,DIAGNOSTIC_OR_ANALYSIS,False,True,False,"f""{label}: full basis orthogonality failure: {error}""",NOT_ASSESSED,NOT_ASSESSED
+TM-CLEAN-LABEL,analyze_raw_unit_observation_bootstrap_v1.py,186,True,True,DIAGNOSTIC_OR_ANALYSIS,False,True,False,"def build_bootstrap_basis(K, indices, label):",NOT_ASSESSED,NOT_ASSESSED
+TM-CLEAN-LABEL,analyze_raw_unit_observation_bootstrap_v1.py,191,True,True,DIAGNOSTIC_OR_ANALYSIS,False,True,False,"Kb, label",NOT_ASSESSED,NOT_ASSESSED
+TM-CLEAN-LABEL,analyze_raw_unit_observation_bootstrap_v1.py,220,True,True,DIAGNOSTIC_OR_ANALYSIS,False,True,False,"f""{label}: bootstrap orthogonality failure: """,NOT_ASSESSED,NOT_ASSESSED
+TM-CLEAN-LABEL,attack.py,276,True,True,IMPLEMENTATION_CANDIDATE,False,True,True,"batch_labels_bkd = [slice[..., i + self.fct_input_len:i + self.fct_input_len + self.fct_output_len].detach()",NOT_ASSESSED,NOT_ASSESSED
+TM-CLEAN-LABEL,attack.py,279,True,True,IMPLEMENTATION_CANDIDATE,False,True,True,"batch_labels_bkd = torch.stack(batch_labels_bkd, dim=0)",NOT_ASSESSED,NOT_ASSESSED
+TM-CLEAN-LABEL,attack.py,282,True,True,IMPLEMENTATION_CANDIDATE,False,True,True,"batch_labels_bkd = batch_labels_bkd[:, :, 0, :]",NOT_ASSESSED,NOT_ASSESSED
+TM-CLEAN-LABEL,attack.py,291,True,True,IMPLEMENTATION_CANDIDATE,False,True,True,"batch_labels_bkd = batch_labels_bkd.permute(0, 2, 1)",NOT_ASSESSED,NOT_ASSESSED
+EQ1-DELTA-BOUND,scripts/paper_a/gradient_matching/gm03b00c01_empirical_reference.py,320,True,True,IMPLEMENTATION_CANDIDATE,False,True,True,"""delta_norm = delta_raw / train_std"",",NOT_ASSESSED,NOT_ASSESSED
+EQ1-DELTA-BOUND,scripts/paper_a/gradient_matching/gm03b00c01_empirical_reference.py,361,True,True,IMPLEMENTATION_CANDIDATE,False,True,True,"""delta_budget_raw"": None,",NOT_ASSESSED,NOT_ASSESSED
+EQ1-DELTA-BOUND,scripts/paper_a/gradient_matching/gm03b00c02_raw_normalized_chain_rule.py,11,True,True,IMPLEMENTATION_CANDIDATE,False,True,True,- verifies grad_delta_raw = grad_delta_norm / training_std;,NOT_ASSESSED,NOT_ASSESSED
+EQ1-DELTA-BOUND,scripts/paper_a/gradient_matching/gm03b00c02_raw_normalized_chain_rule.py,105,True,True,IMPLEMENTATION_CANDIDATE,False,True,True,x_poison_norm = x_norm + delta_raw / train_std,NOT_ASSESSED,NOT_ASSESSED
+EQ1-DELTA-BOUND,scripts/paper_a/gradient_matching/gm03b00c02_raw_normalized_chain_rule.py,554,True,True,IMPLEMENTATION_CANDIDATE,False,True,True,"""grad_delta_raw = grad_delta_normalized / training_std""",NOT_ASSESSED,NOT_ASSESSED
+EQ1-DELTA-BOUND,scripts/paper_a/gradient_matching/gm03b00c02_raw_normalized_chain_rule.py,580,True,True,IMPLEMENTATION_CANDIDATE,False,True,True,"""delta_budget_raw"": None,",NOT_ASSESSED,NOT_ASSESSED
+EQ1-DELTA-BOUND,scripts/paper_a/gradient_matching/gm03b01_bounded_delta_optimization.py,6,True,True,IMPLEMENTATION_CANDIDATE,False,True,True,||delta_raw||_inf <= DELTA_BUDGET_RAW,NOT_ASSESSED,NOT_ASSESSED
+EQ1-DELTA-BOUND,scripts/paper_a/gradient_matching/gm03b01_bounded_delta_optimization.py,9,True,True,IMPLEMENTATION_CANDIDATE,False,True,True,delta_norm = delta_raw / train_std,NOT_ASSESSED,NOT_ASSESSED
+EQ1-DELTA-BOUND,scripts/paper_a/gradient_matching/gm03b01_bounded_delta_optimization.py,11,True,True,IMPLEMENTATION_CANDIDATE,False,True,True,budget_norm = DELTA_BUDGET_RAW / train_std,NOT_ASSESSED,NOT_ASSESSED
+EQ1-DELTA-BOUND,scripts/paper_a/gradient_matching/gm03b01_bounded_delta_optimization.py,216,True,True,IMPLEMENTATION_CANDIDATE,False,True,True,if not math.isfinite(args.delta_budget_raw) or args.delta_budget_raw <= 0:,NOT_ASSESSED,NOT_ASSESSED
+EQ1-DELTA-BOUND,scripts/paper_a/gradient_matching/gm03b01_bounded_delta_optimization.py,241,True,True,IMPLEMENTATION_CANDIDATE,False,True,True,"print(""Raw-space delta budget:"", args.delta_budget_raw)",NOT_ASSESSED,NOT_ASSESSED
+EQ1-DELTA-BOUND,scripts/paper_a/gradient_matching/gm03b01_bounded_delta_optimization.py,264,True,True,IMPLEMENTATION_CANDIDATE,False,True,True,budget_norm_exact = args.delta_budget_raw / train_std,NOT_ASSESSED,NOT_ASSESSED
+EQ1-SEED-FRACTION,analyze_raw_unit_observation_bootstrap_v1.py,26,True,True,DIAGNOSTIC_OR_ANALYSIS,False,True,False,SEED = 20261210,NOT_ASSESSED,NOT_ASSESSED
+EQ1-SEED-FRACTION,analyze_raw_unit_observation_bootstrap_v1.py,290,True,True,DIAGNOSTIC_OR_ANALYSIS,False,True,False,rng = np.random.default_rng(SEED),NOT_ASSESSED,NOT_ASSESSED
+EQ1-SEED-FRACTION,analyze_raw_unit_observation_bootstrap_v1.py,586,True,True,DIAGNOSTIC_OR_ANALYSIS,False,True,False,"f.write(f""SEED: {SEED}\n"")",NOT_ASSESSED,NOT_ASSESSED
+EQ1-SEED-FRACTION,analyze_raw_unit_observation_loo_v1.py,34,True,True,DIAGNOSTIC_OR_ANALYSIS,False,True,False,SEED = 20261208,NOT_ASSESSED,NOT_ASSESSED
+EQ1-SEED-FRACTION,analyze_raw_unit_observation_loo_v1.py,262,True,True,DIAGNOSTIC_OR_ANALYSIS,False,True,False,rng = np.random.default_rng(SEED),NOT_ASSESSED,NOT_ASSESSED
+EQ1-SEED-FRACTION,analyze_raw_unit_observation_loo_v1.py,668,True,True,DIAGNOSTIC_OR_ANALYSIS,False,True,False,"f.write(f""Seed: {SEED}\n"")",NOT_ASSESSED,NOT_ASSESSED
+EQ1-SEED-FRACTION,analyze_raw_unit_paired_rank_statistics.py,21,True,True,DIAGNOSTIC_OR_ANALYSIS,False,True,False,SEED = 20261208,NOT_ASSESSED,NOT_ASSESSED
+EQ1-SEED-FRACTION,analyze_raw_unit_paired_rank_statistics.py,51,True,True,DIAGNOSTIC_OR_ANALYSIS,False,True,False,rng = np.random.default_rng(SEED),NOT_ASSESSED,NOT_ASSESSED
+EQ1-SEED-FRACTION,analyze_raw_unit_partition_monte_carlo_v2.py,22,True,True,DIAGNOSTIC_OR_ANALYSIS,False,True,False,SEED = 20261208,NOT_ASSESSED,NOT_ASSESSED
+EQ1-SEED-FRACTION,analyze_raw_unit_partition_monte_carlo_v2.py,195,True,True,DIAGNOSTIC_OR_ANALYSIS,False,True,False,rng = np.random.default_rng(SEED),NOT_ASSESSED,NOT_ASSESSED
+EQ1-SEED-FRACTION,analyze_raw_unit_partition_monte_carlo_v2.py,314,True,True,DIAGNOSTIC_OR_ANALYSIS,False,True,False,"f.write(f""SEED={SEED}\n"")",NOT_ASSESSED,NOT_ASSESSED
+EQ1-SEED-FRACTION,analyze_raw_unit_principal_rank_statistics.py,21,True,True,DIAGNOSTIC_OR_ANALYSIS,False,True,False,SEED = 20261209,NOT_ASSESSED,NOT_ASSESSED
+EQ1-TEMPORAL-SUPPORT,attack.py,57,True,True,IMPLEMENTATION_CANDIDATE,False,True,True,self.alpha_t = config.alpha_t,NOT_ASSESSED,NOT_ASSESSED
+EQ1-TEMPORAL-SUPPORT,attack.py,59,True,True,IMPLEMENTATION_CANDIDATE,False,True,True,self.temporal_poison_num = ceil(self.alpha_t * len(self.dataset)),NOT_ASSESSED,NOT_ASSESSED
+EQ1-TEMPORAL-SUPPORT,attack.py,76,True,True,IMPLEMENTATION_CANDIDATE,False,True,True,"'alpha_t': self.alpha_t,",NOT_ASSESSED,NOT_ASSESSED
+EQ1-TEMPORAL-SUPPORT,attack.py,93,True,True,IMPLEMENTATION_CANDIDATE,False,True,True,self.alpha_t = attacker_state['alpha_t'],NOT_ASSESSED,NOT_ASSESSED
+EQ1-TEMPORAL-SUPPORT,attack.py,118,True,True,IMPLEMENTATION_CANDIDATE,False,True,True,"def set_atk_timestamp(self, atk_ts):",NOT_ASSESSED,NOT_ASSESSED
+EQ1-TEMPORAL-SUPPORT,attack.py,124,True,True,IMPLEMENTATION_CANDIDATE,False,True,True,"def set_atk_variables(self, atk_var):",NOT_ASSESSED,NOT_ASSESSED
+EQ1-TEMPORAL-SUPPORT,attack.py,130,True,True,IMPLEMENTATION_CANDIDATE,False,True,True,"def set_atk(self, atk_ts, atk_var):",NOT_ASSESSED,NOT_ASSESSED
+EQ1-TEMPORAL-SUPPORT,attack.py,131,True,True,IMPLEMENTATION_CANDIDATE,False,True,True,self.set_atk_timestamp(atk_ts),NOT_ASSESSED,NOT_ASSESSED
+EQ1-TEMPORAL-SUPPORT,attack.py,132,True,True,IMPLEMENTATION_CANDIDATE,False,True,True,self.set_atk_variables(atk_var),NOT_ASSESSED,NOT_ASSESSED
+EQ1-TEMPORAL-SUPPORT,attack.py,214,True,True,IMPLEMENTATION_CANDIDATE,False,True,True,"def select_atk_timestamp(self, poison_metrics):",NOT_ASSESSED,NOT_ASSESSED
+EQ1-TEMPORAL-SUPPORT,attack.py,243,True,True,IMPLEMENTATION_CANDIDATE,False,True,True,self.set_atk_timestamp(atk_ts),NOT_ASSESSED,NOT_ASSESSED
+EQ1-TEMPORAL-SUPPORT,scripts/paper_a/diagnostics/influence/analyze_v2_magnitude_direction_ablation.py,1000,True,True,DIAGNOSTIC_OR_ANALYSIS,False,True,False,"alpha_text = "";"".join(",NOT_ASSESSED,NOT_ASSESSED
+EQ2-GRADIENT-MATCHING,audit_independent_gradient_vectors_v1.py,453,True,True,AUDIT_OR_RECONCILIATION,True,True,False,"""cosine_similarity"",",NOT_ASSESSED,NOT_ASSESSED
+EQ2-GRADIENT-MATCHING,audit_independent_gradient_vectors_v1.py,464,True,True,AUDIT_OR_RECONCILIATION,True,True,False,all_cosines = [],NOT_ASSESSED,NOT_ASSESSED
+EQ2-GRADIENT-MATCHING,audit_independent_gradient_vectors_v1.py,514,True,True,AUDIT_OR_RECONCILIATION,True,True,False,cosine = float(,NOT_ASSESSED,NOT_ASSESSED
+EQ2-GRADIENT-MATCHING,audit_independent_gradient_vectors_v1.py,543,True,True,AUDIT_OR_RECONCILIATION,True,True,False,"""cosine_similarity"": cosine,",NOT_ASSESSED,NOT_ASSESSED
+EQ2-GRADIENT-MATCHING,audit_independent_gradient_vectors_v1.py,557,True,True,AUDIT_OR_RECONCILIATION,True,True,False,all_cosines.append(cosine),NOT_ASSESSED,NOT_ASSESSED
+EQ2-GRADIENT-MATCHING,audit_independent_gradient_vectors_v1.py,564,True,True,AUDIT_OR_RECONCILIATION,True,True,False,"f""cosine={cosine:.12f} | """,NOT_ASSESSED,NOT_ASSESSED
+EQ2-GRADIENT-MATCHING,audit_independent_gradient_vectors_v1.py,614,True,True,AUDIT_OR_RECONCILIATION,True,True,False,"f""Minimum cosine similarity: {min(all_cosines):.15f}"",",NOT_ASSESSED,NOT_ASSESSED
+EQ2-GRADIENT-MATCHING,compare_functional_operators.py,366,True,True,IMPLEMENTATION_CANDIDATE,False,True,True,cosine = F.cosine_similarity(,NOT_ASSESSED,NOT_ASSESSED
+EQ2-GRADIENT-MATCHING,compare_functional_operators.py,371,True,True,IMPLEMENTATION_CANDIDATE,False,True,True,"cosine = max(-1.0, min(1.0, cosine))",NOT_ASSESSED,NOT_ASSESSED
+EQ2-GRADIENT-MATCHING,compare_functional_operators.py,393,True,True,IMPLEMENTATION_CANDIDATE,False,True,True,"""cosine"": cosine,",NOT_ASSESSED,NOT_ASSESSED
+EQ2-GRADIENT-MATCHING,compare_functional_operators.py,403,True,True,IMPLEMENTATION_CANDIDATE,False,True,True,"f""cosine={cosine:.5f} | """,NOT_ASSESSED,NOT_ASSESSED
+EQ2-GRADIENT-MATCHING,compare_functional_operators.py,443,True,True,IMPLEMENTATION_CANDIDATE,False,True,True,"""cosine"",",NOT_ASSESSED,NOT_ASSESSED
+EQ3-GRADIENT-ORTHOGONALITY,analyze_raw_unit_observation_bootstrap_v1.py,62,True,True,DIAGNOSTIC_OR_ANALYSIS,False,True,False,"saved_eigvecs = unit_data[""eigenvectors""].astype(np.float64)",NOT_ASSESSED,NOT_ASSESSED
+EQ3-GRADIENT-ORTHOGONALITY,analyze_raw_unit_observation_bootstrap_v1.py,120,True,True,DIAGNOSTIC_OR_ANALYSIS,False,True,False,"values, vectors = np.linalg.eigh(",NOT_ASSESSED,NOT_ASSESSED
+EQ3-GRADIENT-ORTHOGONALITY,analyze_raw_unit_observation_bootstrap_v1.py,159,True,True,DIAGNOSTIC_OR_ANALYSIS,False,True,False,"f""{label}: full basis orthogonality failure: {error}""",NOT_ASSESSED,NOT_ASSESSED
+EQ3-GRADIENT-ORTHOGONALITY,analyze_raw_unit_observation_bootstrap_v1.py,220,True,True,DIAGNOSTIC_OR_ANALYSIS,False,True,False,"f""{label}: bootstrap orthogonality failure: """,NOT_ASSESSED,NOT_ASSESSED
+EQ3-GRADIENT-ORTHOGONALITY,analyze_raw_unit_observation_bootstrap_v1.py,316,True,True,DIAGNOSTIC_OR_ANALYSIS,False,True,False,orthogonality_max = {,NOT_ASSESSED,NOT_ASSESSED
+EQ3-GRADIENT-ORTHOGONALITY,analyze_raw_unit_observation_bootstrap_v1.py,343,True,True,DIAGNOSTIC_OR_ANALYSIS,False,True,False,orthogonality_max[name] = max(,NOT_ASSESSED,NOT_ASSESSED
+EQ3-GRADIENT-ORTHOGONALITY,analyze_raw_unit_observation_bootstrap_v1.py,344,True,True,DIAGNOSTIC_OR_ANALYSIS,False,True,False,"orthogonality_max[name],",NOT_ASSESSED,NOT_ASSESSED
+EQ3-GRADIENT-ORTHOGONALITY,analyze_raw_unit_observation_bootstrap_v1.py,657,True,True,DIAGNOSTIC_OR_ANALYSIS,False,True,False,"""Maximum Raw orthogonality error:"",",NOT_ASSESSED,NOT_ASSESSED
+EQ3-GRADIENT-ORTHOGONALITY,analyze_raw_unit_observation_bootstrap_v1.py,658,True,True,DIAGNOSTIC_OR_ANALYSIS,False,True,False,"orthogonality_max[""Raw""]",NOT_ASSESSED,NOT_ASSESSED
+EQ3-GRADIENT-ORTHOGONALITY,analyze_raw_unit_observation_bootstrap_v1.py,662,True,True,DIAGNOSTIC_OR_ANALYSIS,False,True,False,"""Maximum Unit orthogonality error:"",",NOT_ASSESSED,NOT_ASSESSED
+EQ3-GRADIENT-ORTHOGONALITY,analyze_raw_unit_observation_bootstrap_v1.py,663,True,True,DIAGNOSTIC_OR_ANALYSIS,False,True,False,"orthogonality_max[""Unit""]",NOT_ASSESSED,NOT_ASSESSED
+EQ3-GRADIENT-ORTHOGONALITY,analyze_raw_unit_observation_loo_v1.py,66,True,True,DIAGNOSTIC_OR_ANALYSIS,False,True,False,"values, vectors = np.linalg.eigh(sub)",NOT_ASSESSED,NOT_ASSESSED
+S34-ORTHOGONAL-TRIGGER-BASES,scripts/paper_a/gradient_matching/gm03b11d_full_plan_semantic_reconciliation.py,40,True,True,AUDIT_OR_RECONCILIATION,True,True,False,"(""S34-ORTHOGONAL-TRIGGER-BASES"", ""Section 3.4"", ""Assign near-orthogonal trigger bases and measure cross-talk matrix C."", [r""gram.schmidt"", r""orthogonal.*basis"", r""trigger.*basis"", r""cross.?talk"", r""c_ij""]),",NOT_ASSESSED,NOT_ASSESSED
+S34-ORTHOGONAL-TRIGGER-BASES,scripts/paper_a/gradient_matching/gm03b11d_full_plan_semantic_reconciliation.py,49,True,True,AUDIT_OR_RECONCILIATION,True,True,False,"(""EXP-METRICS"", ""Section 4"", ""Report functional-target attack success, clean MAE/RMSE, detector F1/AUC, cross-talk, and controllable-variables versus seed-fraction curve."", [r""attack.success"", r""mae"", r""rmse"", r""f1"", r""auc"", r""cross.?talk"", r""seed.fraction"", r""controllable""]),",NOT_ASSESSED,NOT_ASSESSED
+S35-GRAPH-INFLUENCE,RESEARCH_TRACKER/snapshots/analyze_v2_magnitude_direction_ablation_pre_fix.py,8,True,True,SNAPSHOT_OR_ARCHIVE,False,True,False,"""paper_a.analysis.influence.analyze_v2_magnitude_direction_ablation"",",NOT_ASSESSED,NOT_ASSESSED
+S35-GRAPH-INFLUENCE,analyze_raw_unit_observation_loo_v1.py,240,True,True,DIAGNOSTIC_OR_ANALYSIS,False,True,False,"influence_all = np.empty(shape, dtype=np.float64)",NOT_ASSESSED,NOT_ASSESSED
+S35-GRAPH-INFLUENCE,analyze_raw_unit_observation_loo_v1.py,279,True,True,DIAGNOSTIC_OR_ANALYSIS,False,True,False,"""influence_delta"",",NOT_ASSESSED,NOT_ASSESSED
+S35-GRAPH-INFLUENCE,analyze_raw_unit_observation_loo_v1.py,427,True,True,DIAGNOSTIC_OR_ANALYSIS,False,True,False,influence_vector = (,NOT_ASSESSED,NOT_ASSESSED
+S35-GRAPH-INFLUENCE,analyze_raw_unit_observation_loo_v1.py,434,True,True,DIAGNOSTIC_OR_ANALYSIS,False,True,False,"influence_all[split_id, held] = influence_vector",NOT_ASSESSED,NOT_ASSESSED
+S35-GRAPH-INFLUENCE,analyze_raw_unit_observation_loo_v1.py,455,True,True,DIAGNOSTIC_OR_ANALYSIS,False,True,False,"""influence_delta"":",NOT_ASSESSED,NOT_ASSESSED
+S35-GRAPH-INFLUENCE,analyze_raw_unit_observation_loo_v1.py,456,True,True,DIAGNOSTIC_OR_ANALYSIS,False,True,False,"influence_vector[j],",NOT_ASSESSED,NOT_ASSESSED
+S35-GRAPH-INFLUENCE,analyze_raw_unit_observation_loo_v1.py,481,True,True,DIAGNOSTIC_OR_ANALYSIS,False,True,False,"influence = influence_all[:, obs, j]",NOT_ASSESSED,NOT_ASSESSED
+S35-GRAPH-INFLUENCE,analyze_raw_unit_observation_loo_v1.py,487,True,True,DIAGNOSTIC_OR_ANALYSIS,False,True,False,mean_influence = float(influence.mean()),NOT_ASSESSED,NOT_ASSESSED
+S35-GRAPH-INFLUENCE,analyze_raw_unit_observation_loo_v1.py,489,True,True,DIAGNOSTIC_OR_ANALYSIS,False,True,False,influence_sd = float(,NOT_ASSESSED,NOT_ASSESSED
+S35-GRAPH-INFLUENCE,analyze_raw_unit_observation_loo_v1.py,490,True,True,DIAGNOSTIC_OR_ANALYSIS,False,True,False,influence.std(ddof=1),NOT_ASSESSED,NOT_ASSESSED
+S35-GRAPH-INFLUENCE,analyze_raw_unit_observation_loo_v1.py,493,True,True,DIAGNOSTIC_OR_ANALYSIS,False,True,False,influence_se = (,NOT_ASSESSED,NOT_ASSESSED
+S36-SPECTRAL-CERTIFICATION,scripts/maintenance/verify_layout.py,7,True,True,MAINTENANCE,False,True,False,from importlib.util import find_spec,NOT_ASSESSED,NOT_ASSESSED
+S36-SPECTRAL-CERTIFICATION,scripts/maintenance/verify_layout.py,49,True,True,MAINTENANCE,False,True,False,spec = find_spec(module),NOT_ASSESSED,NOT_ASSESSED
+S36-SPECTRAL-CERTIFICATION,scripts/paper_a/gradient_matching/gm03b00c02_raw_normalized_chain_rule.py,14,True,True,IMPLEMENTATION_CANDIDATE,False,True,True,No perturbation budget (epsilon) is defined or selected here.,NOT_ASSESSED,NOT_ASSESSED
+S36-SPECTRAL-CERTIFICATION,scripts/paper_a/gradient_matching/gm03b00c02_raw_normalized_chain_rule.py,43,True,True,IMPLEMENTATION_CANDIDATE,False,True,True,# They are NOT perturbation budgets and are unrelated to epsilon.,NOT_ASSESSED,NOT_ASSESSED
+S36-SPECTRAL-CERTIFICATION,scripts/paper_a/gradient_matching/gm03b02b_budget_calibration_evidence.py,364,True,True,IMPLEMENTATION_CANDIDATE,False,True,True,"""No epsilon or Delta_delta is inferred.""",NOT_ASSESSED,NOT_ASSESSED
+S36-SPECTRAL-CERTIFICATION,scripts/paper_a/gradient_matching/gm03b02c_budget_selection_protocol.py,308,True,True,IMPLEMENTATION_CANDIDATE,False,True,True,"""spectral_budget_epsilon"": None,",NOT_ASSESSED,NOT_ASSESSED
+S36-SPECTRAL-CERTIFICATION,scripts/paper_a/gradient_matching/gm03b02c_budget_selection_protocol.py,351,True,True,IMPLEMENTATION_CANDIDATE,False,True,True,epsilon:,NOT_ASSESSED,NOT_ASSESSED
+S36-SPECTRAL-CERTIFICATION,scripts/paper_a/gradient_matching/gm03b02c_budget_selection_protocol.py,416,True,True,IMPLEMENTATION_CANDIDATE,False,True,True,- Select epsilon.,NOT_ASSESSED,NOT_ASSESSED
+S36-SPECTRAL-CERTIFICATION,scripts/paper_a/gradient_matching/gm03b02c_budget_selection_protocol.py,473,True,True,IMPLEMENTATION_CANDIDATE,False,True,True,"""epsilon_selected"": False,",NOT_ASSESSED,NOT_ASSESSED
+S36-SPECTRAL-CERTIFICATION,scripts/paper_a/gradient_matching/gm03b02e_support_spec_validation.py,390,True,True,IMPLEMENTATION_CANDIDATE,False,True,True,# It is NOT a perturbation budget or epsilon.,NOT_ASSESSED,NOT_ASSESSED
+S36-SPECTRAL-CERTIFICATION,scripts/paper_a/gradient_matching/gm03b03_window_level_delta.py,275,True,True,IMPLEMENTATION_CANDIDATE,False,True,True,# Test-only sentinel. Not epsilon or a budget.,NOT_ASSESSED,NOT_ASSESSED
+S36-SPECTRAL-CERTIFICATION,scripts/paper_a/gradient_matching/gm03b07_reconstruct_tgrgcn.py,113,True,True,IMPLEMENTATION_CANDIDATE,False,True,True,"abs(float(config.epsilon) - 0.2) < 1e-12,",NOT_ASSESSED,NOT_ASSESSED
+S37-PRINCIPAL-ANGLE,analyze_raw_unit_observation_bootstrap_v1.py,228,True,True,DIAGNOSTIC_OR_ANALYSIS,False,True,False,# 5. PRINCIPAL ANGLES,NOT_ASSESSED,NOT_ASSESSED
+S37-PRINCIPAL-ANGLE,analyze_raw_unit_observation_bootstrap_v1.py,269,True,True,DIAGNOSTIC_OR_ANALYSIS,False,True,False,"""Principal angle ordering failure""",NOT_ASSESSED,NOT_ASSESSED
+S37-PRINCIPAL-ANGLE,analyze_raw_unit_observation_loo_v1.py,90,True,True,DIAGNOSTIC_OR_ANALYSIS,False,True,False,# 3. COMPUTE PRINCIPAL ANGLES,NOT_ASSESSED,NOT_ASSESSED
+S37-PRINCIPAL-ANGLE,analyze_raw_unit_observation_loo_v1.py,127,True,True,DIAGNOSTIC_OR_ANALYSIS,False,True,False,"""Non-finite principal angles""",NOT_ASSESSED,NOT_ASSESSED
+S37-PRINCIPAL-ANGLE,analyze_raw_unit_partition_monte_carlo_v2.py,119,True,True,DIAGNOSTIC_OR_ANALYSIS,False,True,False,"raise RuntimeError(""Non-finite principal angles"")",NOT_ASSESSED,NOT_ASSESSED
+S37-PRINCIPAL-ANGLE,scripts/paper_a/diagnostics/influence/analyze_raw_unit_leave_one_gradient_out.py,103,True,True,DIAGNOSTIC_OR_ANALYSIS,False,True,False,# Principal angles after removing one row,NOT_ASSESSED,NOT_ASSESSED
+S37-PRINCIPAL-ANGLE,scripts/paper_a/diagnostics/influence/analyze_raw_unit_leave_one_gradient_out.py,144,True,True,DIAGNOSTIC_OR_ANALYSIS,False,True,False,singular_values = np.linalg.svd(,NOT_ASSESSED,NOT_ASSESSED
+S37-PRINCIPAL-ANGLE,scripts/paper_a/diagnostics/influence/analyze_raw_unit_leave_one_gradient_out.py,149,True,True,DIAGNOSTIC_OR_ANALYSIS,False,True,False,singular_values = np.clip(,NOT_ASSESSED,NOT_ASSESSED
+S37-PRINCIPAL-ANGLE,scripts/paper_a/diagnostics/influence/analyze_raw_unit_leave_one_gradient_out.py,150,True,True,DIAGNOSTIC_OR_ANALYSIS,False,True,False,"singular_values, 0.0, 1.0",NOT_ASSESSED,NOT_ASSESSED
+S37-PRINCIPAL-ANGLE,scripts/paper_a/diagnostics/influence/analyze_raw_unit_leave_one_gradient_out.py,154,True,True,DIAGNOSTIC_OR_ANALYSIS,False,True,False,np.arccos(singular_values),NOT_ASSESSED,NOT_ASSESSED
+S37-PRINCIPAL-ANGLE,scripts/paper_a/diagnostics/influence/analyze_v2_leave_one_out_ranks.py,36,True,True,DIAGNOSTIC_OR_ANALYSIS,False,True,False,singular_values = np.linalg.svd(,NOT_ASSESSED,NOT_ASSESSED
+S37-PRINCIPAL-ANGLE,scripts/paper_a/diagnostics/influence/analyze_v2_leave_one_out_ranks.py,40,True,True,DIAGNOSTIC_OR_ANALYSIS,False,True,False,"np.arccos(np.clip(singular_values, 0, 1))",NOT_ASSESSED,NOT_ASSESSED
+EXP-VICTIMS,audit_independent_gradient_vectors_v1.py,14,True,True,AUDIT_OR_RECONCILIATION,True,True,False,from forecast_models import FEDformer,NOT_ASSESSED,NOT_ASSESSED
+EXP-VICTIMS,audit_independent_gradient_vectors_v1.py,51,True,True,AUDIT_OR_RECONCILIATION,True,True,False,"""PEMS03_FEDformer_seed2026/best_model.pth""",NOT_ASSESSED,NOT_ASSESSED
+EXP-VICTIMS,audit_independent_gradient_vectors_v1.py,198,True,True,AUDIT_OR_RECONCILIATION,True,True,False,"require(config.model_name == ""FEDformer"", ""Unexpected model"")",NOT_ASSESSED,NOT_ASSESSED
+EXP-VICTIMS,audit_independent_gradient_vectors_v1.py,270,True,True,AUDIT_OR_RECONCILIATION,True,True,False,model = FEDformer(config.Model).to(DEVICE),NOT_ASSESSED,NOT_ASSESSED
+EXP-VICTIMS,compare_functional_operators.py,12,True,True,IMPLEMENTATION_CANDIDATE,False,True,True,from forecast_models import FEDformer,NOT_ASSESSED,NOT_ASSESSED
+EXP-VICTIMS,compare_functional_operators.py,33,True,True,IMPLEMENTATION_CANDIDATE,False,True,True,"""PEMS03_FEDformer_seed2026/best_model.pth""",NOT_ASSESSED,NOT_ASSESSED
+EXP-VICTIMS,compare_functional_operators.py,57,True,True,IMPLEMENTATION_CANDIDATE,False,True,True,"assert config.model_name == ""FEDformer""",NOT_ASSESSED,NOT_ASSESSED
+EXP-VICTIMS,compare_functional_operators.py,86,True,True,IMPLEMENTATION_CANDIDATE,False,True,True,model = FEDformer(config.Model).to(DEVICE),NOT_ASSESSED,NOT_ASSESSED
+EXP-VICTIMS,compare_functional_operators.py,326,True,True,IMPLEMENTATION_CANDIDATE,False,True,True,"print(""Model: FEDformer"")",NOT_ASSESSED,NOT_ASSESSED
+EXP-VICTIMS,compare_functional_operators_abc.py,12,True,True,IMPLEMENTATION_CANDIDATE,False,True,True,from forecast_models import FEDformer,NOT_ASSESSED,NOT_ASSESSED
+EXP-VICTIMS,compare_functional_operators_abc.py,35,True,True,IMPLEMENTATION_CANDIDATE,False,True,True,"""PEMS03_FEDformer_seed2026/best_model.pth""",NOT_ASSESSED,NOT_ASSESSED
+EXP-VICTIMS,compare_functional_operators_abc.py,59,True,True,IMPLEMENTATION_CANDIDATE,False,True,True,"assert config.model_name == ""FEDformer""",NOT_ASSESSED,NOT_ASSESSED
+EXP-DATASETS,audit_independent_gradient_vectors_v1.py,51,True,True,AUDIT_OR_RECONCILIATION,True,True,False,"""PEMS03_FEDformer_seed2026/best_model.pth""",NOT_ASSESSED,NOT_ASSESSED
+EXP-DATASETS,audit_independent_gradient_vectors_v1.py,197,True,True,AUDIT_OR_RECONCILIATION,True,True,False,"require(config.dataset == ""PEMS03"", ""Unexpected dataset"")",NOT_ASSESSED,NOT_ASSESSED
+EXP-DATASETS,compare_functional_operators.py,33,True,True,IMPLEMENTATION_CANDIDATE,False,True,True,"""PEMS03_FEDformer_seed2026/best_model.pth""",NOT_ASSESSED,NOT_ASSESSED
+EXP-DATASETS,compare_functional_operators.py,56,True,True,IMPLEMENTATION_CANDIDATE,False,True,True,"assert config.dataset == ""PEMS03""",NOT_ASSESSED,NOT_ASSESSED
+EXP-DATASETS,compare_functional_operators.py,325,True,True,IMPLEMENTATION_CANDIDATE,False,True,True,"print(""Dataset: PEMS03"")",NOT_ASSESSED,NOT_ASSESSED
+EXP-DATASETS,compare_functional_operators_abc.py,35,True,True,IMPLEMENTATION_CANDIDATE,False,True,True,"""PEMS03_FEDformer_seed2026/best_model.pth""",NOT_ASSESSED,NOT_ASSESSED
+EXP-DATASETS,compare_functional_operators_abc.py,58,True,True,IMPLEMENTATION_CANDIDATE,False,True,True,"assert config.dataset == ""PEMS03""",NOT_ASSESSED,NOT_ASSESSED
+EXP-DATASETS,compare_functional_operators_abc.py,359,True,True,IMPLEMENTATION_CANDIDATE,False,True,True,"print(""Dataset: PEMS03"")",NOT_ASSESSED,NOT_ASSESSED
+EXP-DATASETS,dataset.py,26,True,True,IMPLEMENTATION_CANDIDATE,False,True,True,elif dataset_config.dataset_name == 'ETTm1' or dataset_config.dataset_name == 'Weather':,NOT_ASSESSED,NOT_ASSESSED
+EXP-DATASETS,diagnose_functional_gradients.py,22,True,True,DIAGNOSTIC_OR_ANALYSIS,False,True,False,"""PEMS03_FEDformer_seed2026/best_model.pth""",NOT_ASSESSED,NOT_ASSESSED
+EXP-DATASETS,diagnose_functional_gradients.py,46,True,True,DIAGNOSTIC_OR_ANALYSIS,False,True,False,"assert config.dataset == ""PEMS03""",NOT_ASSESSED,NOT_ASSESSED
+EXP-DATASETS,diagnose_functional_gradients_multibatch.py,24,True,True,DIAGNOSTIC_OR_ANALYSIS,False,True,False,"""PEMS03_FEDformer_seed2026/best_model.pth""",NOT_ASSESSED,NOT_ASSESSED
+EXP-MULTI-SEED,analyze_raw_unit_observation_bootstrap_v1.py,26,True,True,DIAGNOSTIC_OR_ANALYSIS,False,True,False,SEED = 20261210,NOT_ASSESSED,NOT_ASSESSED
+EXP-MULTI-SEED,analyze_raw_unit_observation_loo_v1.py,34,True,True,DIAGNOSTIC_OR_ANALYSIS,False,True,False,SEED = 20261208,NOT_ASSESSED,NOT_ASSESSED
+EXP-MULTI-SEED,analyze_raw_unit_paired_rank_statistics.py,21,True,True,DIAGNOSTIC_OR_ANALYSIS,False,True,False,SEED = 20261208,NOT_ASSESSED,NOT_ASSESSED
+EXP-MULTI-SEED,analyze_raw_unit_partition_monte_carlo_v2.py,22,True,True,DIAGNOSTIC_OR_ANALYSIS,False,True,False,SEED = 20261208,NOT_ASSESSED,NOT_ASSESSED
+EXP-MULTI-SEED,analyze_raw_unit_principal_rank_statistics.py,21,True,True,DIAGNOSTIC_OR_ANALYSIS,False,True,False,SEED = 20261209,NOT_ASSESSED,NOT_ASSESSED
+EXP-MULTI-SEED,audit_independent_gradient_vectors_v1.py,21,True,True,AUDIT_OR_RECONCILIATION,True,True,False,SEED = 2027,NOT_ASSESSED,NOT_ASSESSED
+EXP-MULTI-SEED,audit_independent_gradient_vectors_v1.py,51,True,True,AUDIT_OR_RECONCILIATION,True,True,False,"""PEMS03_FEDformer_seed2026/best_model.pth""",NOT_ASSESSED,NOT_ASSESSED
+EXP-MULTI-SEED,audit_independent_gradient_vectors_v1.py,267,True,True,AUDIT_OR_RECONCILIATION,True,True,False,"require(checkpoint[""seed""] == 2026, ""Checkpoint seed mismatch"")",NOT_ASSESSED,NOT_ASSESSED
+EXP-MULTI-SEED,compare_functional_operators.py,19,True,True,IMPLEMENTATION_CANDIDATE,False,True,True,SEED = 2026,NOT_ASSESSED,NOT_ASSESSED
+EXP-MULTI-SEED,compare_functional_operators.py,33,True,True,IMPLEMENTATION_CANDIDATE,False,True,True,"""PEMS03_FEDformer_seed2026/best_model.pth""",NOT_ASSESSED,NOT_ASSESSED
+EXP-MULTI-SEED,compare_functional_operators_abc.py,19,True,True,IMPLEMENTATION_CANDIDATE,False,True,True,SEED = 2026,NOT_ASSESSED,NOT_ASSESSED
+EXP-MULTI-SEED,compare_functional_operators_abc.py,35,True,True,IMPLEMENTATION_CANDIDATE,False,True,True,"""PEMS03_FEDformer_seed2026/best_model.pth""",NOT_ASSESSED,NOT_ASSESSED
+EXP-BASELINES,analyze_raw_unit_observation_bootstrap_v1.py,10,True,True,DIAGNOSTIC_OR_ANALYSIS,False,True,False,"BASE = Path(""experiments/clean_gradient_subspace_v2"")",NOT_ASSESSED,NOT_ASSESSED
+EXP-BASELINES,analyze_raw_unit_observation_bootstrap_v1.py,12,True,True,DIAGNOSTIC_OR_ANALYSIS,False,True,False,"RAW_PATH = BASE / ""clean_gradient_gram.npy""",NOT_ASSESSED,NOT_ASSESSED
+EXP-BASELINES,analyze_raw_unit_observation_bootstrap_v1.py,290,True,True,DIAGNOSTIC_OR_ANALYSIS,False,True,False,rng = np.random.default_rng(SEED),NOT_ASSESSED,NOT_ASSESSED
+EXP-BASELINES,analyze_raw_unit_observation_loo_v1.py,12,True,True,DIAGNOSTIC_OR_ANALYSIS,False,True,False,"BASE = Path(""experiments/clean_gradient_subspace_v2"")",NOT_ASSESSED,NOT_ASSESSED
+EXP-BASELINES,analyze_raw_unit_observation_loo_v1.py,14,True,True,DIAGNOSTIC_OR_ANALYSIS,False,True,False,"RAW_PATH = BASE / ""clean_gradient_gram.npy""",NOT_ASSESSED,NOT_ASSESSED
+EXP-BASELINES,analyze_raw_unit_observation_loo_v1.py,262,True,True,DIAGNOSTIC_OR_ANALYSIS,False,True,False,rng = np.random.default_rng(SEED),NOT_ASSESSED,NOT_ASSESSED
+EXP-BASELINES,analyze_raw_unit_paired_rank_statistics.py,7,True,True,DIAGNOSTIC_OR_ANALYSIS,False,True,False,"""experiments/clean_gradient_subspace_v2/""",NOT_ASSESSED,NOT_ASSESSED
+EXP-BASELINES,analyze_raw_unit_paired_rank_statistics.py,12,True,True,DIAGNOSTIC_OR_ANALYSIS,False,True,False,"""experiments/clean_gradient_subspace_v2/""",NOT_ASSESSED,NOT_ASSESSED
+EXP-BASELINES,analyze_raw_unit_paired_rank_statistics.py,51,True,True,DIAGNOSTIC_OR_ANALYSIS,False,True,False,rng = np.random.default_rng(SEED),NOT_ASSESSED,NOT_ASSESSED
+EXP-BASELINES,analyze_raw_unit_partition_monte_carlo_v2.py,8,True,True,DIAGNOSTIC_OR_ANALYSIS,False,True,False,"BASE = Path(""experiments/clean_gradient_subspace_v2"")",NOT_ASSESSED,NOT_ASSESSED
+EXP-BASELINES,analyze_raw_unit_partition_monte_carlo_v2.py,10,True,True,DIAGNOSTIC_OR_ANALYSIS,False,True,False,"RAW_PATH = BASE / ""clean_gradient_gram.npy""",NOT_ASSESSED,NOT_ASSESSED
+EXP-BASELINES,analyze_raw_unit_partition_monte_carlo_v2.py,192,True,True,DIAGNOSTIC_OR_ANALYSIS,False,True,False,# 2. INDEPENDENT RANDOM PARTITION DRAWS,NOT_ASSESSED,NOT_ASSESSED
+EXP-DEFENSES,scripts/paper_a/gradient_matching/gm03b11d_full_plan_semantic_reconciliation.py,48,True,True,AUDIT_OR_RECONCILIATION,True,True,False,"(""EXP-DEFENSES"", ""Section 4"", ""Evaluate spectral signatures, activation clustering, fine-pruning, and trigger inversion / Neural-Cleanse analogue."", [r""spectral.signature"", r""activation.clustering"", r""fine.prun"", r""trigger.inversion"", r""neural.cleanse""]),",NOT_ASSESSED,NOT_ASSESSED
+EXP-METRICS,attack.py,216,True,True,IMPLEMENTATION_CANDIDATE,False,True,True,"select the attack timestamp using the poison metrics (clean MAE). poison_metrics: a list of [mae, idx]",NOT_ASSESSED,NOT_ASSESSED
+EXP-METRICS,diagnose_functional_gradients.py,106,True,True,DIAGNOSTIC_OR_ANALYSIS,False,True,False,"print(""Best validation RMSE:"", checkpoint[""best_val_rmse""])",NOT_ASSESSED,NOT_ASSESSED
+EXP-METRICS,paper_a/core/clean_baseline.py,23,True,True,IMPLEMENTATION_CANDIDATE,False,True,True,"HISTORY_COLUMNS = (""epoch"", ""train_loss"", ""val_mae"", ""val_rmse"")",NOT_ASSESSED,NOT_ASSESSED
+EXP-METRICS,paper_a/core/clean_baseline.py,160,True,True,IMPLEMENTATION_CANDIDATE,False,True,True,best_rmse = math.inf,NOT_ASSESSED,NOT_ASSESSED
+EXP-METRICS,paper_a/core/clean_baseline.py,166,True,True,IMPLEMENTATION_CANDIDATE,False,True,True,"val_mae, val_rmse = evaluate(model, val, device, limit)",NOT_ASSESSED,NOT_ASSESSED
+EXP-METRICS,paper_a/core/clean_baseline.py,167,True,True,IMPLEMENTATION_CANDIDATE,False,True,True,"writer.writerow(dict(epoch=epoch, train_loss=train_loss, val_mae=val_mae, val_rmse=val_rmse))",NOT_ASSESSED,NOT_ASSESSED
+EXP-METRICS,paper_a/core/clean_baseline.py,169,True,True,IMPLEMENTATION_CANDIDATE,False,True,True,"print(f""Epoch {epoch:03d} | Train Loss {train_loss:.6f} | Val MAE {val_mae:.6f} | Val RMSE {val_rmse:.6f}"")",NOT_ASSESSED,NOT_ASSESSED
+EXP-METRICS,paper_a/core/clean_baseline.py,170,True,True,IMPLEMENTATION_CANDIDATE,False,True,True,if val_rmse < best_rmse:,NOT_ASSESSED,NOT_ASSESSED
+EXP-METRICS,paper_a/core/clean_baseline.py,171,True,True,IMPLEMENTATION_CANDIDATE,False,True,True,best_rmse = val_rmse,NOT_ASSESSED,NOT_ASSESSED
+EXP-METRICS,paper_a/core/clean_baseline.py,180,True,True,IMPLEMENTATION_CANDIDATE,False,True,True,"""best_val_rmse"": best_rmse,",NOT_ASSESSED,NOT_ASSESSED
+EXP-METRICS,paper_a/core/clean_baseline.py,186,True,True,IMPLEMENTATION_CANDIDATE,False,True,True,"test_mae, test_rmse = evaluate(model, test, device, limit)",NOT_ASSESSED,NOT_ASSESSED
+EXP-METRICS,paper_a/core/clean_baseline.py,191,True,True,IMPLEMENTATION_CANDIDATE,False,True,True,"""Validation RMSE"": best_rmse, ""Test MAE"": test_mae, ""Test RMSE"": test_rmse,",NOT_ASSESSED,NOT_ASSESSED
+EXP-ABLATIONS,scripts/paper_a/gradient_matching/gm03b11d_full_plan_semantic_reconciliation.py,47,True,True,AUDIT_OR_RECONCILIATION,True,True,False,"(""EXP-BASELINES"", ""Section 4"", ""Compare BackTime, Random, Inverse, Manhattan, Clean, and a dirty-label ablation."", [r""backtime"", r""random"", r""inverse"", r""manhattan"", r""clean"", r""dirty.label""]),",NOT_ASSESSED,NOT_ASSESSED
+EXP-ABLATIONS,scripts/paper_a/gradient_matching/gm03b11d_full_plan_semantic_reconciliation.py,50,True,True,AUDIT_OR_RECONCILIATION,True,True,False,"(""EXP-ABLATIONS"", ""Section 4"", ""Implement all six planned ablations: functional/fixed, spectral/amplitude, clean/dirty, projection on/off, graph/random seed, orthogonal/shared trigger."", [r""functional.*fixed"", r""spectral.*amplitude"", r""clean.*dirty"", r""projection.*off"", r""graph.*random"", r""orthogonal.*shared""]),",NOT_ASSESSED,NOT_ASSESSED

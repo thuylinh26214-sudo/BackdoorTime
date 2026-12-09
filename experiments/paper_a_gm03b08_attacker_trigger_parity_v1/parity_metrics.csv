@@ -1,0 +1,8 @@
+comparison,shape_match,max_abs_error,relative_l2_error,rtol,atol,passed
+probe_normalization_roundtrip,True,1.1920928955078125e-07,5.333377490102008e-08,1e-05,1e-06,True
+direct_vs_gm07_normalized_trigger,True,0.0,0.0,1e-05,1e-06,True
+direct_vs_gm07_raw_trigger,True,0.0,0.0,1e-05,0.0001,True
+direct_vs_gm07_residual,True,0.0,0.0,1e-05,1e-06,True
+attacker_vs_direct_raw_trigger,True,3.0517578125e-05,4.0652613890237265e-08,1e-05,0.0001,True
+attacker_vs_direct_normalized_trigger,True,2.384185791015625e-07,7.883689805000169e-08,1e-05,1e-06,True
+attacker_vs_direct_residual,True,2.9802322387695312e-08,2.1895535332069394e-08,1e-05,1e-06,True

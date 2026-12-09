@@ -1,0 +1,259 @@
+{
+  "experiment": "GM03B11C",
+  "status": "PENDING_USER_DECISIONS",
+  "research_plan": {
+    "title": "Paper A: Clean-Label, Functional, Spectrally-Certified Backdoors on Multivariate Forecasting",
+    "date": "November 16, 2026",
+    "sections_reviewed": [
+      "Section 2",
+      "Section 3.1",
+      "Section 3.2",
+      "Section 3.3",
+      "Section 3.4",
+      "Section 3.5",
+      "Section 3.6",
+      "Section 3.7",
+      "Section 4"
+    ]
+  },
+  "dataset": "PEMS03",
+  "dimensions": {
+    "training_timestamps": 15724,
+    "sensors": 358,
+    "input_length": 12,
+    "future_length": 12,
+    "training_windows": 15701,
+    "channels": 1
+  },
+  "normalization": {
+    "mean_raw": 181.38544768059074,
+    "std_raw": 144.40621769174342,
+    "raw_to_normalized": "delta_norm = delta_raw / train_std",
+    "normalized_to_raw": "delta_raw = delta_norm * train_std"
+  },
+  "decisions": [
+    {
+      "id": "D01",
+      "field": "nonnegative_domain_constraint",
+      "plan_status": "NOT_EXPLICITLY_SPECIFIED",
+      "plan_reference": "Section 2 and Equation (1)",
+      "plan_requirement": "Raw perturbation is L-infinity bounded. The Plan does not explicitly impose a nonnegative-domain constraint.",
+      "approved_value": null,
+      "user_decision_required": true
+    },
+    {
+      "id": "D02",
+      "field": "perturbation_support",
+      "plan_status": "STRUCTURE_SPECIFIED_SELECTION_PENDING",
+      "plan_reference": "Section 2, Equation (1), GM-03B-02E support_spec.json",
+      "plan_requirement": "Seed variables S and attacked temporal windows T_ATK, subject to alpha_S and alpha_T.",
+      "support_structure": {
+        "seed": {
+          "symbol": "S",
+          "definition": "S subset of {0,...,N-1}",
+          "fraction_symbol": "alpha_S",
+          "cardinality_constraint": "|S| <= floor(alpha_S * N)",
+          "selected": false,
+          "selected_fraction": null
+        },
+        "temporal": {
+          "symbol": "W_ATK",
+          "definition": "W_ATK subset of {0,...,M-1}",
+          "fraction_symbol": "alpha_T",
+          "cardinality_constraint": "|W_ATK| <= floor(alpha_T * M)",
+          "selected": false,
+          "selected_fraction": null,
+          "denominator": 15701
+        },
+        "delta_shape": [
+          15701,
+          358,
+          1,
+          12
+        ],
+        "delta_index_order": [
+          "training_window",
+          "sensor",
+          "channel",
+          "input_time"
+        ],
+        "support_constraint": "delta[j,i,0,h] = 0 if j not in W_ATK or i not in S",
+        "independent_per_window": true
+      },
+      "approved_value": null,
+      "user_decision_required": true
+    },
+    {
+      "id": "D03",
+      "field": "distortion_acceptance_criterion",
+      "plan_status": "NOT_SPECIFIED",
+      "plan_reference": "Section 3.1, Equation (1)",
+      "plan_requirement": "The Plan specifies an L-infinity perturbation bound but no separate input-distortion acceptance criterion.",
+      "approved_value": null,
+      "user_decision_required": true
+    },
+    {
+      "id": "D04",
+      "field": "budget_selection_rule",
+      "plan_status": "PROCEDURE_PARTIALLY_SPECIFIED",
+      "plan_reference": "GM-03B-02C budget_selection_protocol.md",
+      "plan_requirement": "Evaluate empirical candidate scales and optimization performance, record rationale, and obtain explicit approval. No numerical acceptance threshold is specified.",
+      "approved_value": null,
+      "user_decision_required": true
+    },
+    {
+      "id": "D05",
+      "field": "alpha_S",
+      "plan_status": "SYMBOLIC_BOUND_ONLY",
+      "plan_reference": "Section 2 and Equation (1)",
+      "plan_requirement": "|S| / N <= alpha_S",
+      "approved_value": null,
+      "user_decision_required": true
+    },
+    {
+      "id": "D06",
+      "field": "alpha_T",
+      "plan_status": "SYMBOLIC_BOUND_ONLY",
+      "plan_reference": "Section 2 and Equation (1)",
+      "plan_requirement": "|T_ATK| / T <= alpha_T",
+      "approved_value": null,
+      "user_decision_required": true
+    }
+  ],
+  "additional_parameters": [
+    {
+      "field": "delta_budget_raw",
+      "symbol": "Delta_delta",
+      "plan_reference": "Equation (1), Equation (2)",
+      "status": "BOUND_DEFINED_VALUE_NOT_SELECTED",
+      "approved_value": null
+    },
+    {
+      "field": "delta_budget_normalized",
+      "symbol": "Delta_delta / train_std",
+      "plan_reference": "GM-03B-02E normalization mapping",
+      "status": "DERIVED_VALUE_PENDING_RAW_BUDGET",
+      "approved_value": null
+    },
+    {
+      "field": "trigger_amplitude_delta",
+      "symbol": "Delta",
+      "plan_reference": "Equation (1)",
+      "status": "BOUND_DEFINED_VALUE_NOT_SELECTED",
+      "approved_value": null
+    },
+    {
+      "field": "spectral_budget_epsilon",
+      "symbol": "epsilon",
+      "plan_reference": "Sections 3.1 and 3.6",
+      "status": "SYMBOL_DEFINED_METRIC_AND_VALUE_PENDING",
+      "approved_value": null,
+      "metric_candidates_in_plan": [
+        "optimal_transport",
+        "KL_over_STFT_bins"
+      ]
+    },
+    {
+      "field": "target_operator",
+      "symbol": "T_psi",
+      "plan_reference": "Sections 2, 3.1 and 3.2",
+      "status": "ATTACKER_CHOSEN_OPERATOR_NOT_SELECTED",
+      "approved_value": null,
+      "nonbinding_plan_examples": [
+        "scale future",
+        "invert trend",
+        "suppress spike"
+      ]
+    },
+    {
+      "field": "projection_rank",
+      "symbol": "r",
+      "plan_reference": "Section 3.3, Equation (3)",
+      "status": "SYMBOL_DEFINED_VALUE_NOT_SELECTED",
+      "approved_value": null
+    },
+    {
+      "field": "projection_tolerance",
+      "symbol": "rho",
+      "plan_reference": "Section 3.3, Equation (3)",
+      "status": "SYMBOL_DEFINED_VALUE_NOT_SELECTED",
+      "approved_value": null
+    },
+    {
+      "field": "graph_definition",
+      "symbol": "G",
+      "plan_reference": "Section 3.5",
+      "status": "GRAPH_SOURCE_NOT_SELECTED",
+      "approved_value": null,
+      "plan_options": [
+        "adjacency",
+        "learned_attention"
+      ]
+    }
+  ],
+  "original_template_audit": {
+    "delta_budget_raw": {
+      "existing_template_value": null,
+      "approved_value": null,
+      "requires_provenance_and_approval": false
+    },
+    "delta_budget_normalized": {
+      "existing_template_value": null,
+      "approved_value": null,
+      "requires_provenance_and_approval": false
+    },
+    "spectral_budget_epsilon": {
+      "existing_template_value": null,
+      "approved_value": null,
+      "requires_provenance_and_approval": false
+    },
+    "trigger_amplitude_delta": {
+      "existing_template_value": null,
+      "approved_value": null,
+      "requires_provenance_and_approval": false
+    },
+    "alpha_S": {
+      "existing_template_value": null,
+      "approved_value": null,
+      "requires_provenance_and_approval": false
+    },
+    "alpha_T": {
+      "existing_template_value": null,
+      "approved_value": null,
+      "requires_provenance_and_approval": false
+    },
+    "nonnegative_domain_constraint": {
+      "existing_template_value": null,
+      "approved_value": null,
+      "requires_provenance_and_approval": false
+    },
+    "perturbation_support": {
+      "existing_template_value": null,
+      "approved_value": null,
+      "requires_provenance_and_approval": false
+    },
+    "distortion_acceptance_criterion": {
+      "existing_template_value": null,
+      "approved_value": null,
+      "requires_provenance_and_approval": false
+    },
+    "budget_selection_rule": {
+      "existing_template_value": null,
+      "approved_value": null,
+      "requires_provenance_and_approval": false
+    },
+    "user_approval": {
+      "existing_template_value": false,
+      "approved_value": null,
+      "requires_provenance_and_approval": false
+    },
+    "optimizer_authorized": {
+      "existing_template_value": false,
+      "approved_value": null,
+      "requires_provenance_and_approval": false
+    }
+  },
+  "user_approval": false,
+  "freeze_ready": false,
+  "optimizer_authorized": false
+}

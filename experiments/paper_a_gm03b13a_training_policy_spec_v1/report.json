@@ -1,0 +1,50 @@
+{
+  "experiment": "GM03B13A",
+  "status": "PASS_POLICY_ARTIFACTS_CREATED_PENDING_PLAN_CROSSWALK",
+  "scope": "Read-only training policy specification",
+  "checks": {
+    "decision_register_loaded": true,
+    "D01_D06_present": true,
+    "pending_decisions_preserved": true,
+    "additional_pending_parameters_preserved": true,
+    "model_roles_defined": true,
+    "experiment_policy_defined": true,
+    "training_permissions_defined": true,
+    "invariants_defined": true,
+    "checkpoint_inventory_collected": true,
+    "training_script_inventory_collected": true,
+    "no_training_executed": true,
+    "no_optimizer_executed": true,
+    "no_checkpoint_modified": true,
+    "no_source_data_modified": true,
+    "no_prior_experiment_modified": true
+  },
+  "authorization": {
+    "optimizer_authorized": false,
+    "freeze_ready": false,
+    "training_executed": false,
+    "attacker_retraining_authorized": false
+  },
+  "unresolved_decisions": [
+    "D04",
+    "D05",
+    "D06"
+  ],
+  "additional_parameters_pending": [
+    "delta_budget_raw",
+    "delta_budget_normalized",
+    "trigger_amplitude_delta",
+    "spectral_budget_epsilon",
+    "target_operator",
+    "projection_rank",
+    "projection_tolerance",
+    "graph_definition"
+  ],
+  "limitations": [
+    "This is a policy specification, not proof of implementation completeness.",
+    "The Research Plan crosswalk for every experiment arm remains to be validated.",
+    "Dataset/model/seed-specific training hyperparameters remain to be specified.",
+    "Graph model applicability requires validated dataset-specific graph artifacts."
+  ],
+  "created_at_utc": "2026-12-09T09:00:47.643461+00:00"
+}

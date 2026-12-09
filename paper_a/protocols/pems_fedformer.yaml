@@ -1,0 +1,8 @@
+model: FEDformer
+dataset: PEMS03
+seed: 2026
+epochs: 100
+batch_size: 16
+learning_rate: 0.0001
+train_fraction: 0.6
+validation_end_fraction: 0.8

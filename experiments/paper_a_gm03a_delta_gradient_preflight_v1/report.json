@@ -1,0 +1,81 @@
+{
+  "experiment": "GM03A",
+  "status": "PASS",
+  "dataset": "PEMS03",
+  "model": "FEDformer",
+  "seed": 2026,
+  "checkpoint_epoch": 65,
+  "checkpoint_sha256": "b4f4085e1baf3f271a657b7333b0afd5683d5a8feb3127fcdc4e005626c6481c",
+  "sample_index": 4708,
+  "parameter_count": 13906278,
+  "input_shape": [
+    1,
+    12,
+    358
+  ],
+  "target_shape": [
+    1,
+    12,
+    358
+  ],
+  "target_indices": [
+    0,
+    17,
+    100,
+    357
+  ],
+  "target_indices_are_provisional": true,
+  "initial_scale": 1.3,
+  "clean_loss": 14.379329681396484,
+  "attack_loss": 14.937474250793457,
+  "poison_gradient_norm": 44.15776824951172,
+  "attack_gradient_norm": 46.03034210205078,
+  "gradient_cosine": 0.9816135168075562,
+  "matching_objective": 0.018386483192443848,
+  "delta_requires_grad": true,
+  "delta_gradient_finite": true,
+  "delta_gradient_norm": 0.2222718596458435,
+  "autograd_directional_derivative": -0.0028854873962700367,
+  "finite_difference_steps": [
+    0.01,
+    0.001,
+    0.0001
+  ],
+  "finite_difference_results": [
+    {
+      "h": 0.01,
+      "objective_plus": 0.01836538314819336,
+      "objective_minus": 0.01840442419052124,
+      "autograd_directional": -0.0028854873962700367,
+      "finite_difference_directional": -0.001952052116394043,
+      "absolute_error": 0.0009334352798759937,
+      "relative_error": 0.32349310590738023
+    },
+    {
+      "h": 0.001,
+      "objective_plus": 0.018385231494903564,
+      "objective_minus": 0.01839423179626465,
+      "autograd_directional": -0.0028854873962700367,
+      "finite_difference_directional": -0.004500150680541992,
+      "absolute_error": 0.0016146632842719555,
+      "relative_error": 0.3588020488410596
+    },
+    {
+      "h": 0.0001,
+      "objective_plus": 0.01839059591293335,
+      "objective_minus": 0.01838994026184082,
+      "autograd_directional": -0.0028854873962700367,
+      "finite_difference_directional": 0.0032782554626464844,
+      "absolute_error": 0.006163742858916521,
+      "relative_error": 1.8801899147727272
+    }
+  ],
+  "model_unchanged": true,
+  "victim_training": false,
+  "victim_optimizer_step": false,
+  "delta_optimizer_step": false,
+  "zero_trigger_placeholder": true,
+  "delta_initialized_zero": true,
+  "perturbation_budget_enforced": false,
+  "scope": "Single-window Equation (2) delta-gradient preflight with zero-trigger placeholder. No perturbation optimization."
+}

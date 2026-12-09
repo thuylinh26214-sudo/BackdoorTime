@@ -1,0 +1,42 @@
+{
+  "experiment": "GM03B12A",
+  "title": "User Decision Resolution — Approved Subset",
+  "status": "PARTIALLY_RESOLVED_USER_DECISIONS",
+  "source_register": "experiments/paper_a_gm03b11c_research_decision_reconciliation_v1/decision_register.json",
+  "source_register_sha256": "a87f0b7580868c09e601bc16852eeb4d6097829a73212c033f0a29465a5cd860",
+  "approved_decisions": [
+    "D01",
+    "D02",
+    "D03"
+  ],
+  "approved_notation": [
+    "N01",
+    "N02",
+    "N03"
+  ],
+  "pending_decisions": [
+    "D04",
+    "D05",
+    "D06"
+  ],
+  "pending_additional_parameters": [
+    "delta_budget_raw",
+    "delta_budget_normalized",
+    "trigger_amplitude_delta",
+    "spectral_budget_epsilon",
+    "target_operator",
+    "projection_rank",
+    "projection_tolerance",
+    "graph_definition"
+  ],
+  "optimizer_created": false,
+  "optimizer_executed": false,
+  "victim_training": false,
+  "checkpoint_modified": false,
+  "source_data_modified": false,
+  "previous_experiments_modified": false,
+  "optimizer_authorized": false,
+  "specification_freeze_ready": false,
+  "next_stage": "GM-03B-12B support semantics audit and GM-03B-12C empirical budget calibration; retain D04-D06 and all eight additional parameters as pending.",
+  "created_at_utc": "2026-12-09T08:32:36.919261+00:00"
+}

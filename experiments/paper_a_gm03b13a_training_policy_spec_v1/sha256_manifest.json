@@ -1,0 +1,13 @@
+{
+  "experiment": "GM03B13A",
+  "files": {
+    "decision_dependencies.json": "dae645afc9f1092441a551c67968ebcc585099689fc1288a9b5327f1e20b922f",
+    "experiment_training_matrix.csv": "ef7a1f7f99bc80a75015e0ae563839f77e5d55f28aa953e0087c542aac7e4a59",
+    "invariants.json": "7f5025956f22d89a2f0d381b3a2d145cb7f88007fe949c600b5e9b83b67a574c",
+    "model_role_matrix.csv": "176b11cad825dfcdd5079f42c0ba9f586db70c7546c9cbb9f415f3096090ce49",
+    "report.json": "efe7c7d52626ca04bc4318bf11ef078ab3d3fe53db18e824dbca9260b14a3aa1",
+    "training_permission_matrix.csv": "d1c4c4432ec13617c8415dd10262fd71e10f990542f450153b941e4f23cec6de",
+    "training_policy.json": "f8c96b09e1e0eb114060da8710dd329376a65c2c9d98700898f87f522e31c265"
+  },
+  "created_at_utc": "2026-12-09T09:00:47.709986+00:00"
+}
